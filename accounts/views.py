@@ -4,7 +4,17 @@ from django.shortcuts import render
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from .forms import SignUpForm
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 
+@login_required
+def home(request):
+    return HttpResponse(
+        """
+        <h2>Welcome! You are logged in.</h2>
+        <a href="/logout/">Logout</a>
+        """
+    )
 
 def signup(request):
     if request.method == "POST":
@@ -34,7 +44,7 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            return redirect("home")   # Change this later if you don't have a home page yet.
+            return redirect("home")   
         else:
             error = "Invalid username or password."
 

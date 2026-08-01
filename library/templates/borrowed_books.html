@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Borrowed Books{% endblock %}
+{% block content %}
+<section class="borrowed-section">
+    <h1>My Borrowed Books</h1>
+    <div class="book-grid">
+        {% for record in records %}
+            <div class="book-card">
+                <img src="{{ record.book.cover_image.url }}" alt="{{ record.book.title }}">
+                <h3>{{ record.book.title }}</h3>
+                <p>Borrowed: {{ record.borrow_date }}</p>
+                <p>Return by: {{ record.return_date }}</p>
+            </div>
+        {% empty %}
+            <p>You haven't borrowed any books yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

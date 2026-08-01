@@ -8,14 +8,6 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 
 @login_required
-def home(request):
-    return HttpResponse(
-        """
-        <h2>Welcome! You are logged in.</h2>
-        <a href="/logout/">Logout</a>
-        """
-    )
-
 def signup(request):
     if request.method == "POST":
         form = SignUpForm(request.POST)

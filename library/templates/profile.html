@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="library-section">
+    <h1>{{ request.user.username }}'s Profile</h1>
+    <p>Email: {{ request.user.email }}</p>
+</section>
+{% endblock %}

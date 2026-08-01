@@ -1,33 +1,83 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookLore - Login</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/login1.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-<h2>Login</h2>
+    <div class="logo">
+        <h1>Book<span>Lore</span></h1>
+    </div>
 
-<form method="post">
-    {% csrf_token %}
+    <div class="container" id="container">
 
-    <label>Username</label>
-    <input type="text" name="username">
+        <!-- Registration panel (decorative preview, links to real signup page) -->
+        <div class="form-container sign-up-container">
+            <form>
+                <h1>Registration</h1>
+                <div class="input-group">
+                    <input type="text" placeholder="Username" disabled>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email" disabled>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" disabled>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <a href="{% url 'signup' %}" class="btn-primary" style="display:block; text-decoration:none; box-sizing:border-box; text-align:center;">Go to Register</a>
+            </form>
+        </div>
 
-    <br><br>
+        <!-- Login (the real, working form) -->
+        <div class="form-container sign-in-container">
+            <form method="post" id="loginForm">
+                {% csrf_token %}
+                <h1>Login</h1>
 
-    <label>Password</label>
-    <input type="password" name="password">
+                {% if error %}
+                    <p style="color:#7E2625; font-size:13px; margin-bottom:12px;">{{ error }}</p>
+                {% endif %}
 
-    <br><br>
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
 
-    <button type="submit">Login</button>
-</form>
+        <!-- overlay container -->
+        <div class="overlay-container">
+            <div class="overlay">
 
-<p style="color:red;">
-    {{ error }}
-</p>
+                <div class="overlay-panel overlay-left">
+                    <h1>Hello, Welcome!</h1>
+                    <p>Don't have an account?</p>
+                    <a href="{% url 'signup' %}"><button type="button" class="ghost">Register</button></a>
+                </div>
 
-<a href="{% url 'signup' %}">Create an account</a>
+                <div class="overlay-panel overlay-right">
+                    <h1>Welcome Back!</h1>
+                    <p>Already have an account?</p>
+                    <button type="button" class="ghost" disabled>Login</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 
 </body>
 </html>

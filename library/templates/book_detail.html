@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<section class="book-detail">
+    <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="book-detail-img">
+    <div class="book-detail-info">
+        <h1>{{ book.title }}</h1>
+        <p class="book-author">By {{ book.author }}</p>
+        <p class="book-published">Published: {{ book.published_date }}</p>
+        <p class="book-description">{{ book.description }}</p>
+        <a href="{% url 'borrow_book' book.pk %}" class="btn-primary">Borrow</a>
+    </div>
+</section>
+{% endblock %}

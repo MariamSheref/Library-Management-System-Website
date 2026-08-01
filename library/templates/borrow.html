@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Borrow {{ book.title }}{% endblock %}
+{% block content %}
+<section class="borrow-section">
+    <h1>Borrow "{{ book.title }}"</h1>
+    <form method="post" class="borrow-form">
+        {% csrf_token %}
+        <label>Borrow Date</label>
+        {{ form.borrow_date }}
+        <label>Return Date</label>
+        {{ form.return_date }}
+        <button type="submit" class="btn-primary">Confirm Borrow</button>
+    </form>
+</section>
+{% endblock %}

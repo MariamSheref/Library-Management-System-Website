@@ -2,36 +2,62 @@
 {% block title %}Home{% endblock %}
 {% block content %}
 
-<section class="library-section">
-    <h2 class="section-title">Personal Development</h2>
-    <div class="book-grid">
-        {% for book in personal_dev_books %}
-            <div class="book-card">
-                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
-                <h3>{{ book.title }}</h3>
-                <a href="{% url 'book_detail' book.pk %}" class="link-btn">View more about this book</a>
-                <a href="{% url 'borrow_book' book.pk %}" class="btn-primary">Borrow</a>
-            </div>
-        {% empty %}
-            <p>No books added yet.</p>
-        {% endfor %}
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>BookLore</h1>
+            <p>Welcome to your personal online library. Discover thousands of books, explore new worlds, and expand your knowledge.</p>
+            {% if categories %}
+                <a href="#{{ categories.0.slug }}" class="btn-primary">Learn more</a>
+            {% endif %}
+            <i class="fas fa-arrow-down scroll-icon"></i>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80" alt="Books">
+            <svg class="wave-shape" viewBox="0 0 150 500" preserveAspectRatio="none">
+                <path d="M0,0 L100,0 C130,0 140,15 140,40 C140,65 125,75 100,75 L80,75 C55,75 45,95 45,120 C45,145 60,155 85,155 L120,155 C140,155 150,170 150,195 C150,220 135,230 110,230 L85,230 C60,230 50,250 50,275 C50,300 65,310 90,310 L125,310 C145,310 150,325 150,350 C150,375 135,385 110,385 L80,385 C55,385 45,405 45,430 C45,455 60,465 85,465 L100,465 C130,465 140,480 140,500 L0,500 Z" fill="#FDFBF7"/>
+                <circle cx="115" cy="115" r="12" fill="#FDFBF7"/>
+                <circle cx="70" cy="270" r="12" fill="#FDFBF7"/>
+            </svg>
+        </div>
     </div>
 </section>
 
-<section class="library-section">
-    <h2 class="section-title">Novels</h2>
-    <div class="book-grid">
-        {% for book in novels %}
-            <div class="book-card">
-                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
-                <h3>{{ book.title }}</h3>
-                <a href="{% url 'book_detail' book.pk %}" class="link-btn">View more about this book</a>
-                <a href="{% url 'borrow_book' book.pk %}" class="btn-primary">Borrow</a>
-            </div>
-        {% empty %}
-            <p>No books added yet.</p>
-        {% endfor %}
+<!-- About -->
+<section class="about" id="about">
+    <div class="about-container">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80" alt="About BookLore">
+        </div>
+        <div class="about-text">
+            <h2>About BookLore</h2>
+            <p>BookLore is a modern Library Management System designed to make discovering, borrowing, and managing books simple and efficient. Whether you're a reader searching for your next favorite book or a librarian organizing the collection, BookLore provides an intuitive platform that streamlines the entire library experience. Our goal is to promote reading, improve accessibility, and make library management smarter and more enjoyable.</p>
+        </div>
     </div>
 </section>
+
+<!-- Dynamic sections - one per category in the database -->
+{% for cat in categories %}
+<section class="books-section {% cycle '' 'alt' %}" id="{{ cat.slug }}">
+    <div class="container">
+        <h2>{{ cat.label }}</h2>
+        <p>Explore our collection</p>
+        <div class="books-grid">
+            {% for book in cat.books %}
+                <div class="book">
+                    <a href="{% url 'book_detail' book.pk %}">
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+                    </a>
+                </div>
+            {% empty %}
+                <p>No books added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endfor %}
 
 {% endblock %}

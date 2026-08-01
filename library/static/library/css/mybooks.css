@@ -1,0 +1,230 @@
+.mybooks-page {
+    padding: 60px 0;
+    min-height: calc(100vh - 200px);
+}
+.mybooks-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.mybooks-header h1 {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #292F17, #868859);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+}
+.mybooks-header p {
+    font-size: 16px;
+    color: #868859;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    background: #FDFBF7;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+.stat-card i {
+    font-size: 36px;
+    color: #7E2625;
+    margin-bottom: 15px;
+}
+.stat-card .number {
+    font-size: 42px;
+    font-weight: 900;
+    color: #292F17;
+    margin-bottom: 10px;
+}
+.stat-card .label {
+    font-size: 14px;
+    color: #868859;
+    font-weight: 500;
+}
+
+/* Books List */
+.books-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.borrowed-book {
+    background: #FDFBF7;
+    border-radius: 12px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
+    transition: all 0.3s;
+    border-left: 4px solid #868859;
+}
+
+.borrowed-book:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(41, 47, 23, 0.15);
+}
+
+.borrowed-book img {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.book-info h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #292F17;
+    margin-bottom: 10px;
+}
+.book-info .author {
+    font-size: 15px;
+    color: #7E2625;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.book-info .category {
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(134, 136, 89, 0.2);
+    color: #292F17;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.dates-info {
+    text-align: right;
+    min-width: 200px;
+}
+
+.date-row {
+    margin-bottom: 15px;
+}
+
+.date-label {
+    font-size: 12px;
+    color: #868859;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.date-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3C1B0F;
+}
+.return-btn {
+    padding: 12px 25px;
+    background: #7E2625;
+    color: #F1ECD8;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.return-btn:hover {
+    background: #292F17;
+    transform: translateY(-2px);
+}
+
+.overdue {
+    border-left-color: #7E2625;
+    background: rgba(126, 38, 37, 0.05);
+}
+
+.overdue .date-value {
+    color: #7E2625;
+}
+
+.overdue-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #7E2625;
+    color: #F1ECD8;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: #FDFBF7;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(41, 47, 23, 0.1);
+}
+
+.empty-state i {
+    font-size: 80px;
+    color: #868859;
+    margin-bottom: 25px;
+}
+
+.empty-state h2 {
+    font-size: 28px;
+    color: #292F17;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: #868859;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.empty-state a {
+    display: inline-block;
+    padding: 14px 35px;
+    background: #7E2625;
+    color: #F1ECD8;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.empty-state a:hover {
+    background: #292F17;
+    transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+    .mybooks-header h1 { font-size: 32px; }
+
+    .borrowed-book {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .borrowed-book img {
+        margin: 0 auto;
+    }
+
+    .dates-info {
+        text-align: center;
+    }
+}

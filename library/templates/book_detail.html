@@ -1,14 +1,42 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{{ book.title }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'library/css/book-style.css' %}">
+{% endblock %}
 {% block content %}
-<section class="book-detail">
-    <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="book-detail-img">
-    <div class="book-detail-info">
-        <h1>{{ book.title }}</h1>
-        <p class="book-author">By {{ book.author }}</p>
-        <p class="book-published">Published: {{ book.published_date }}</p>
-        <p class="book-description">{{ book.description }}</p>
-        <a href="{% url 'borrow_book' book.pk %}" class="btn-primary">Borrow</a>
+
+<a href="{% url 'home' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Library</a>
+
+<div class="book-page">
+    <div class="book-cover">
+        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
     </div>
-</section>
+    <div class="book-details">
+        <h1>{{ book.title }}</h1>
+        <p class="author">By {{ book.author }}</p>
+        <p class="description">{{ book.description }}</p>
+
+        <div class="copies-box">
+            <h3>Available Copies</h3>
+            <div>
+                <span class="copies-count">{{ book.available_copies }}</span>
+                <span class="copies-label">copies available</span>
+            </div>
+        </div>
+
+        {% if book.available_copies > 0 %}
+            <a href="{% url 'borrow_book' book.pk %}" class="borrow-btn" style="display:block; text-align:center; text-decoration:none;">
+                <i class="fas fa-book-reader"></i> Borrow This Book
+            </a>
+        {% else %}
+            <button class="borrow-btn" disabled>
+                <i class="fas fa-book-reader"></i> No Copies Available
+            </button>
+        {% endif %}
+
+        <span class="category">{{ book.get_category_display }}</span>
+    </div>
+</div>
+
 {% endblock %}

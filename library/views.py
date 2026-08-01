@@ -1,17 +1,21 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.utils import timezone
 from .models import Book, BorrowRecord
 from .forms import BorrowForm
 
 
 @login_required
 def home(request):
-    personal_dev_books = Book.objects.filter(category='personal_development')
-    novels = Book.objects.filter(category='novels')
-    return render(request, 'home.html', {
-        'personal_dev_books': personal_dev_books,
-        'novels': novels,
-    })
+    # ديناميكي: أي category تتضاف في CATEGORY_CHOICES بالـ model هتظهر هنا تلقائيًا
+    categories = []
+    for value, label in Book.CATEGORY_CHOICES:
+        categories.append({
+            'slug': value,
+            'label': label,
+            'books': Book.objects.filter(category=value),
+        })
+    return render(request, 'home.html', {'categories': categories})
 
 
 @login_required
@@ -23,6 +27,10 @@ def book_detail(request, pk):
 @login_required
 def borrow_book(request, pk):
     book = get_object_or_404(Book, pk=pk)
+
+    if book.available_copies < 1:
+        return redirect('book_detail', pk=book.pk)
+
     if request.method == 'POST':
         form = BorrowForm(request.POST)
         if form.is_valid():
@@ -30,16 +38,29 @@ def borrow_book(request, pk):
             record.user = request.user
             record.book = book
             record.save()
+
+            book.available_copies -= 1
+            book.save()
+
             return redirect('borrowed_books')
     else:
         form = BorrowForm()
+
     return render(request, 'borrow.html', {'form': form, 'book': book})
 
 
 @login_required
 def borrowed_books(request):
+    today = timezone.now().date()
     records = request.user.borrow_records.all().order_by('-borrow_date')
-    return render(request, 'borrowed_books.html', {'records': records})
+
+    return render(request, 'borrowed_books.html', {
+        'records': records,
+        'total': records.count(),
+        'active': records.filter(return_date__gte=today).count(),
+        'overdue': records.filter(return_date__lt=today).count(),
+        'today': today,
+    })
 
 
 @login_required

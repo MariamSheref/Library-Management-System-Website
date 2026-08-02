@@ -7,7 +7,6 @@ from .forms import SignUpForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 
-@login_required
 def signup(request):
     if request.method == "POST":
         form = SignUpForm(request.POST)

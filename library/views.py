@@ -1,21 +1,15 @@
+from datetime import timedelta
+import re
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from .models import Book, BorrowRecord
 from .forms import BorrowForm
 
-
 @login_required
 def home(request):
-    # ديناميكي: أي category تتضاف في CATEGORY_CHOICES بالـ model هتظهر هنا تلقائيًا
-    categories = []
-    for value, label in Book.CATEGORY_CHOICES:
-        categories.append({
-            'slug': value,
-            'label': label,
-            'books': Book.objects.filter(category=value),
-        })
-    return render(request, 'home.html', {'categories': categories})
+    return render(request, 'home.html')
 
 
 @login_required
@@ -27,40 +21,23 @@ def book_detail(request, pk):
 @login_required
 def borrow_book(request, pk):
     book = get_object_or_404(Book, pk=pk)
-
-    if book.available_copies < 1:
-        return redirect('book_detail', pk=book.pk)
-
-    if request.method == 'POST':
-        form = BorrowForm(request.POST)
-        if form.is_valid():
-            record = form.save(commit=False)
-            record.user = request.user
-            record.book = book
-            record.save()
-
+    if request.method == "POST":
+        if book.available_copies > 0:
+            BorrowRecord.objects.create(
+                user=request.user,
+                book=book,
+                borrow_date=timezone.now().date(),
+                return_date=timezone.now().date() + timedelta(days=14)
+            )
             book.available_copies -= 1
             book.save()
-
-            return redirect('borrowed_books')
-    else:
-        form = BorrowForm()
-
-    return render(request, 'borrow.html', {'form': form, 'book': book})
-
+        return redirect("borrowed_books")
+    return render(request, "borrow_book.html", {"book": book})
 
 @login_required
 def borrowed_books(request):
-    today = timezone.now().date()
-    records = request.user.borrow_records.all().order_by('-borrow_date')
-
-    return render(request, 'borrowed_books.html', {
-        'records': records,
-        'total': records.count(),
-        'active': records.filter(return_date__gte=today).count(),
-        'overdue': records.filter(return_date__lt=today).count(),
-        'today': today,
-    })
+    borrowed = BorrowRecord.objects.filter(user=request.user)
+    return render(request, 'borrowed_books.html', {'borrow_records': borrowed})
 
 
 @login_required
@@ -70,3 +47,20 @@ def profile(request):
 
 def help_page(request):
     return render(request, 'help.html')
+
+def categories_books(request, category):
+    books = Book.objects.filter(category=category)
+    return render(request, 'category_books.html', {'books': books, 'category': category})
+
+@login_required
+def return_book(request, pk):
+    record = get_object_or_404(
+        BorrowRecord,
+        pk=pk,
+        user=request.user
+    )
+    book = record.book
+    book.available_copies += 1
+    book.save()
+    record.delete()
+    return redirect("borrowed_books")

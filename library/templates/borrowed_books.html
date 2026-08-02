@@ -35,7 +35,7 @@
 
         <!-- Books List -->
         <div class="books-list">
-            {% for record in records %}
+            {% for record in borrow_records %}
                 <div class="borrowed-book {% if record.return_date < today %}overdue{% endif %}">
                     <img src="{{ record.book.cover_image.url }}" alt="{{ record.book.title }}">
                     <div class="book-info">
@@ -54,6 +54,12 @@
                         <div class="date-row">
                             <div class="date-label">Return By</div>
                             <div class="date-value">{{ record.return_date }}</div>
+                        </div>
+                        <div class="return-btn-container">
+                            <form action="{% url 'return_book' record.pk %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="return-btn">Return Book</button>
+                            </form>
                         </div>
                     </div>
                 </div>

@@ -7,10 +7,7 @@ from .forms import BorrowForm
 
 @login_required
 def home(request):
-<<<<<<< Updated upstream
     # ديناميكي: أي category تتضاف في CATEGORY_CHOICES بالـ model هتظهر هنا تلقائيًا
-=======
->>>>>>> Stashed changes
     categories = []
     for value, label in Book.CATEGORY_CHOICES:
         categories.append({
@@ -18,14 +15,7 @@ def home(request):
             'label': label,
             'books': Book.objects.filter(category=value),
         })
-<<<<<<< Updated upstream
     return render(request, 'home.html', {'categories': categories})
-=======
-
-    return render(request, 'home.html', {
-        'categories': categories
-    })
->>>>>>> Stashed changes
 
 
 @login_required

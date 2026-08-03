@@ -6,6 +6,7 @@ class Book(models.Model):
     CATEGORY_CHOICES = [
         ('novels', 'Novels'),
         ('personal_development', 'Personal Development'),
+        ('programming', 'Programming'),
     ]
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=150)

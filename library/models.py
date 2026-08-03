@@ -10,6 +10,7 @@ class Book(models.Model):
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=150)
     description = models.TextField()
+    pages = models.PositiveIntegerField(default=1)
     cover_image = models.ImageField(upload_to='book_covers/')
     category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
     published_date = models.DateField()

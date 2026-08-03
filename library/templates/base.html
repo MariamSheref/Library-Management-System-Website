@@ -22,8 +22,15 @@
                     Categories <i class="fas fa-chevron-down"></i>
                 </a>
                 <div class="dropdown-content" id="dropdownMenu">
+<<<<<<< Updated upstream
                     {% for cat in nav_categories %}
                         <a href="{% url 'home' %}#{{ cat.slug }}">{{ cat.label }}</a>
+=======
+                    {% for category in categories %}
+                        <a class="dropdown-item" href="{% url 'category_books' category.slug %}">
+                            {{ category.label }}
+                        </a>
+>>>>>>> Stashed changes
                     {% endfor %}
                 </div>
             </li>

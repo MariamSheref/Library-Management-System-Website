@@ -27,6 +27,8 @@ class BorrowRecord(models.Model):
     borrow_date = models.DateField()
     return_date = models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
+    returned = models.BooleanField(default=False)
+    active = models.BooleanField(default=True)
 
     def __str__(self):
         return f"{self.user.username} - {self.book.title}"

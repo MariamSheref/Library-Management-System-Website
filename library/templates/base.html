@@ -23,7 +23,7 @@
                 </a>
                 <div class="dropdown-content" id="dropdownMenu">
                     {% for value, name in categories %}
-                        <a class="dropdown-item" href="{% url 'category_books' value %}">{{ name }}</a>
+                        <a class="dropdown-item" href="{% url 'category_books' name value %}">{{ name }}</a>
                     {% endfor %}
                 </div>
             </li>

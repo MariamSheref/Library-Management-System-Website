@@ -14,8 +14,6 @@
             <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
             <h3>{{ book.title }}</h3>
             <p><strong>Author:</strong> {{ book.author }}</p>
-            <p>{{ book.description}}</p>
-            <p><strong>Available Copies:</strong> {{book.available_copies}}</p>
             <a href="{% url 'book_detail' book.pk %}">
                 View Details
             </a>

@@ -43,6 +43,26 @@
     </div>
 </nav>
 
+{% if messages %}
+    <div class="toast-container">
+        {% for message in messages %}
+            <div class="toast-box alert-{{ message.tags }}">
+                <div class="toast-content">
+                    <span class="toast-icon">
+                        {% if message.tags == 'error' %}
+                            <i class="fas fa-exclamation-circle"></i>
+                        {% else %}
+                            <i class="fas fa-check-circle"></i>
+                        {% endif %}
+                    </span>
+                    <span class="toast-text">{{ message.message }}</span>
+                </div>
+                <button class="toast-close-btn" onclick="this.parentElement.remove()">&times;</button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
 <main>
     {% block content %}{% endblock %}
 </main>
@@ -77,7 +97,24 @@
         }
     });
 
-    
+    document.addEventListener("DOMContentLoaded", function () {
+        // جلب جميع بوكسات التنبيهات الموجودة في الصفحة
+        const toasts = document.querySelectorAll('.toast-box');
+        
+        toasts.forEach(function (toast) {
+            // بعد مرور 4500 مللي ثانية (4.5 ثانية) نفعّل أنيميشن الاختفاء
+            setTimeout(function () {
+                toast.classList.add('fade-out');
+                
+                // بعد انتهاء أنيميشن الاختفاء تماماً (نصف ثانية إضافية) نقوم بحذف العنصر من الـ HTML
+                setTimeout(function () {
+                    toast.remove();
+                }, 600); 
+                
+            }, 10000);
+        });
+    });
+
 </script>
 <script src="{% static 'library/js/main.js' %}"></script>
 </body>

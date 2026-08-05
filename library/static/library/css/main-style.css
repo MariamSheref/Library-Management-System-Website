@@ -51,6 +51,113 @@ body {
     color: #7E2625;
 }
 
+/* alert messages */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 350px;
+    max-width: 100vw;
+}
+
+.toast-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid transparent;
+    
+    /* أنيميشن الدخول: ينزلق البوكس من اليمين إلى اليسار عند الظهور */
+    animation: slideInLeft 0.4s ease-out forwards;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+}
+
+.toast-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.toast-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #95a5a6;
+    cursor: pointer;
+    padding: 0 5px;
+    transition: color 0.2s;
+}
+.toast-close-btn:hover {
+    color: #34495e;
+}
+
+.toast-box.fade-out {
+    animation: fadeOutRight 0.5s ease-in forwards;
+}
+
+.alert-error {
+    border-left-color: #e74c3c;
+    color: #c0392b;
+    background-color: #fff5f5;
+}
+
+.alert-success {
+    border-left-color: #2ecc71;
+    color: #27ae60;
+    background-color: #f4fbf7;
+}
+
+.alert-warning {
+    border-left-color: #f39c12;
+    color: #d68910;
+    background-color: #fffbf2;
+}
+
+/* أنيميشن ظهور البوكس وانزلاقه من اليمين*/
+@keyframes slideInLeft {
+    0% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+} 
+
+/* أنيميشن الاختفاء التدريجي والمائل لأسفل قليلاً */
+@keyframes fadeOutBlur {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        overflow: hidden;
+    }
+}
+
 /* Dropdown */
 .dropdown {
     position: relative;

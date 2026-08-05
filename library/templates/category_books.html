@@ -10,6 +10,28 @@
 
 <div class="books-container">
     {% for book in books %}
+ feature/overdue-tracking
+        <div class="book-card">
+            <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+            <h3>{{ book.title }}</h3>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <a href="{% url 'book_detail' book.pk %}">
+                View Details
+            </a>
+            <form action="{% url 'borrow_book' book.pk %}" method="post">
+                {% csrf_token %}
+                {% if book.available_copies > 0 %}
+                    <button type="submit" class="borrow-btn">
+                        Borrow
+                    </button>
+                {% else %}
+                    <button type="submit" class="borrow-btn" disabled>
+                        Out of Stock
+                    </button>
+                {% endif %}
+            </form>
+        </div>
+
         <a href="{% url 'book_detail' book.pk %}">
             <div class="book-card">
                 <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
@@ -34,6 +56,7 @@
                 </form>
             </div>
         </a>
+ main
     {% empty %}
         <h3>No books found in this category.</h3>
     {% endfor %}

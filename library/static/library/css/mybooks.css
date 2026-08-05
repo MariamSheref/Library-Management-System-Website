@@ -132,6 +132,46 @@
     font-weight: 600;
     color: #3C1B0F;
 }
+
+/* Penalty Row Styling & Animation */
+.penalty-row {
+    color: #e74c3c; 
+    font-weight: bold; 
+    background-color: #fdf2f2; 
+    padding: 6px; 
+    border-radius: 4px; 
+    margin-top: 5px; 
+    display: flex; 
+    justify-content: space-between;
+    
+    /* Animation Properties */
+    animation: slideDown 0.5s ease-out forwards;
+    transform-origin: top;
+    overflow: hidden;
+}
+
+/* Keyframes for the slide-in effect */
+@keyframes slideDown {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+        max-height: 100px; /* Adjust if your content is larger */
+    }
+}
+
+.penalty-row .date-label {
+    color: #c0392b;
+    font-size: 12px;
+}
+
 .return-btn {
     padding: 12px 25px;
     background: #7E2625;

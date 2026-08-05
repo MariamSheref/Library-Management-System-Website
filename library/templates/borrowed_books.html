@@ -36,7 +36,7 @@
         <!-- Books List -->
         <div class="books-list">
             {% for record in borrow_records %}
-                <div class="borrowed-book {% if record.return_date < today %}overdue{% endif %}">
+                <div class="borrowed-book {% if record.return_date < today and not record.actual_return_date %}overdue{% endif %}">
                     <img src="{{ record.book.cover_image.url }}" alt="{{ record.book.title }}">
                     <div class="book-info">
                         <h3>{{ record.book.title }}</h3>
@@ -55,6 +55,12 @@
                             <div class="date-label">Return By</div>
                             <div class="date-value">{{ record.return_date }}</div>
                         </div>
+                        {% if record.calculate_late_fines > 0 %}
+                        <div class="penalty-row">
+                            <div class="date-label"><i class="fas fa-exclamation-triangle"></i> Late fines</div>
+                            <div class="date-value">${{ record.calculate_late_fines }}</div>
+                        </div>
+                        {% endif %}
                         <div class="return-btn-container">
                             <form action="{% url 'return_book' record.pk %}" method="post">
                                 {% csrf_token %}

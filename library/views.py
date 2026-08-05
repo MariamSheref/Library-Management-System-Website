@@ -1,6 +1,5 @@
 from datetime import timedelta
 import re
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
@@ -9,7 +8,15 @@ from .forms import BorrowForm
 
 @login_required
 def home(request):
-    return render(request, 'home.html')
+    categories = []
+    for value, name in Book.CATEGORY_CHOICES:
+        books = Book.objects.filter(category = value)[:4]
+        categories.append({
+            "name": name,
+            "books" : books,
+            "value": value
+        })
+    return render(request, 'home.html', {'mycategories': categories})
 
 
 @login_required
@@ -31,13 +38,17 @@ def borrow_book(request, pk):
             )
             book.available_copies -= 1
             book.save()
-        return redirect("borrowed_books")
-    return render(request, "borrow_book.html", {"book": book})
+            return redirect("borrowed_books")
+    return render(request, "book_detail.html", pk = pk)
 
 @login_required
 def borrowed_books(request):
-    borrowed = BorrowRecord.objects.filter(user=request.user)
-    return render(request, 'borrowed_books.html', {'borrow_records': borrowed})
+    borrowed = BorrowRecord.objects.filter(user=request.user, active=True)
+    count = BorrowRecord.objects.filter(user=request.user).count()
+    active = BorrowRecord.objects.filter(user=request.user, returned = False, active=True).count()
+    over_due = BorrowRecord.objects.filter(user=request.user, returned = False, return_date__lt = timezone.now().date(), active=True).count()
+    today = timezone.now().date()
+    return render(request, 'borrowed_books.html', {'borrow_records': borrowed, "total": count, 'active': active, "overdue": over_due,"today": today })
 
 
 @login_required
@@ -48,9 +59,9 @@ def profile(request):
 def help_page(request):
     return render(request, 'help.html')
 
-def categories_books(request, category):
-    books = Book.objects.filter(category=category)
-    return render(request, 'category_books.html', {'books': books, 'category': category})
+def categories_books(request, categoryname, categoryvalue):
+    books = Book.objects.filter(category=categoryvalue)
+    return render(request, 'category_books.html', {'books': books, 'category': categoryname})
 
 @login_required
 def return_book(request, pk):
@@ -61,6 +72,8 @@ def return_book(request, pk):
     )
     book = record.book
     book.available_copies += 1
+    book.returned = True
+    record.active = False
     book.save()
-    record.delete()
+    record.save()
     return redirect("borrowed_books")

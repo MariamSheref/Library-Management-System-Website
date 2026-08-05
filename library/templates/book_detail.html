@@ -24,17 +24,18 @@
                 <span class="copies-label">copies available</span>
             </div>
         </div>
-
         {% if book.available_copies > 0 %}
-            <a href="{% url 'borrow_book' book.pk %}" class="borrow-btn" style="display:block; text-align:center; text-decoration:none;">
+        <form method="POST" action="{% url 'borrow_book' book.pk %}">
+            {% csrf_token %}
+            <button class="borrow-btn" style="display:block; text-align:center; text-decoration:none;" type="submit">
                 <i class="fas fa-book-reader"></i> Borrow This Book
-            </a>
+            </button>
+        </form>    
         {% else %}
             <button class="borrow-btn" disabled>
                 <i class="fas fa-book-reader"></i> No Copies Available
             </button>
         {% endif %}
-
         <span class="category">{{ book.get_category_display }}</span>
     </div>
 </div>

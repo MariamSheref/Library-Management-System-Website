@@ -28,6 +28,8 @@ class BorrowRecord(models.Model):
     return_date = models.DateField()
     actual_return_date = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    returned = models.BooleanField(default=False)
+    active = models.BooleanField(default=True)
 
     @property
     def calculate_late_fines(self):

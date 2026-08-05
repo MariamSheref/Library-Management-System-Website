@@ -24,12 +24,22 @@
                 <span class="copies-label">copies available</span>
             </div>
         </div>
+ feature/overdue-tracking
 
         {% if is_already_with_user %}
                 <!-- Displayed if the user currently holds an unreturned copy -->
                 <div class="already-borrowed-badge" style="background-color: #34495e; color: white; padding: 12px; border-radius: 6px; font-weight: bold; text-align: center;">
                     <i class="fas fa-bookmark"></i> currently with you
                 </div>
+
+        {% if book.available_copies > 0 %}
+        <form method="POST" action="{% url 'borrow_book' book.pk %}">
+            {% csrf_token %}
+            <button class="borrow-btn" style="display:block; text-align:center; text-decoration:none;" type="submit">
+                <i class="fas fa-book-reader"></i> Borrow This Book
+            </button>
+        </form>    
+ main
         {% else %}
             {% if book.available_copies > 0 %}
                 <a href="{% url 'borrow_book' book.pk %}" class="borrow-btn" style="display:block; text-align:center; text-decoration:none;">
@@ -41,7 +51,6 @@
                 </button>
             {% endif %}
         {% endif %}
-
         <span class="category">{{ book.get_category_display }}</span>
     </div>
 </div>

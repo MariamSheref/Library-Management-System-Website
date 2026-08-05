@@ -17,6 +17,7 @@ def get_user_total_late_fines(user):
 
 @login_required
 def home(request):
+ feature/overdue-tracking
     # Define a static session ID that clears automatically upon logout
     session_ID = "has_seen_borrow_reminders"
 
@@ -56,6 +57,17 @@ def home(request):
         request.session.modified = True
     
     return render(request, 'home.html')
+
+    categories = []
+    for value, name in Book.CATEGORY_CHOICES:
+        books = Book.objects.filter(category = value)[:4]
+        categories.append({
+            "name": name,
+            "books" : books,
+            "value": value
+        })
+    return render(request, 'home.html', {'mycategories': categories})
+ main
 
 
 @login_required
@@ -110,6 +122,7 @@ def borrow_book(request, pk):
             )
             book.available_copies -= 1
             book.save()
+ feature/overdue-tracking
             messages.success(request, f"Successfully borrowed {book.title}!")
         return redirect("borrowed_books")
     return render(request, "borrow_book.html", {"book": book})
@@ -122,6 +135,19 @@ def borrowed_books(request):
     )
     return render(request, 'borrowed_books.html', {'borrow_records': borrowed})
 
+            return redirect("borrowed_books")
+    return render(request, "book_detail.html", pk = pk)
+
+@login_required
+def borrowed_books(request):
+    borrowed = BorrowRecord.objects.filter(user=request.user, active=True)
+    count = BorrowRecord.objects.filter(user=request.user).count()
+    active = BorrowRecord.objects.filter(user=request.user, returned = False, active=True).count()
+    over_due = BorrowRecord.objects.filter(user=request.user, returned = False, return_date__lt = timezone.now().date(), active=True).count()
+    today = timezone.now().date()
+    return render(request, 'borrowed_books.html', {'borrow_records': borrowed, "total": count, 'active': active, "overdue": over_due,"today": today })
+ main
+
 
 @login_required
 def profile(request):
@@ -131,9 +157,9 @@ def profile(request):
 def help_page(request):
     return render(request, 'help.html')
 
-def categories_books(request, category):
-    books = Book.objects.filter(category=category)
-    return render(request, 'category_books.html', {'books': books, 'category': category})
+def categories_books(request, categoryname, categoryvalue):
+    books = Book.objects.filter(category=categoryvalue)
+    return render(request, 'category_books.html', {'books': books, 'category': categoryname})
 
 @login_required
 def return_book(request, pk):
@@ -142,6 +168,7 @@ def return_book(request, pk):
         pk=pk,
         user=request.user
     )
+ feature/overdue-tracking
     # check to avoid duplicating
     if not record.actual_return_date:
         book = record.book
@@ -153,3 +180,12 @@ def return_book(request, pk):
         record.save()
     
     return redirect("borrowed_books")
+
+    book = record.book
+    book.available_copies += 1
+    book.returned = True
+    record.active = False
+    book.save()
+    record.save()
+    return redirect("borrowed_books")
+ main

@@ -38,10 +38,10 @@
 </section>
 
 <!-- Dynamic sections - one per category in the database -->
-{% for cat in categories %}
-<section class="books-section {% cycle '' 'alt' %}" id="{{ cat.slug }}">
+{% for cat in mycategories %}
+<section class="books-section" id="{{ cat.value }}">
     <div class="container">
-        <h2>{{ cat.label }}</h2>
+        <h2>{{ cat.name }}</h2>
         <p>Explore our collection</p>
         <div class="books-grid">
             {% for book in cat.books %}
@@ -55,6 +55,9 @@
             {% empty %}
                 <p>No books added yet.</p>
             {% endfor %}
+            <div class='btn'>
+                <a href="{% url 'category_books' cat.name cat.value %}"><button>View More</button></a>
+            </div>
         </div>
     </div>
 </section>

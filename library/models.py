@@ -92,6 +92,10 @@ class Waitlist(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='waitlist_entries')
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='waitlist_entries')
     created_at = models.DateTimeField(auto_now_add=True)
+    notified = models.BooleanField(
+        default=False,
+        help_text="Set when a returned copy has been offered to this person."
+    )
 
     class Meta:
         unique_together = ('user', 'book')
@@ -104,7 +108,18 @@ class Waitlist(models.Model):
 class Subscription(models.Model):
     """A user's monthly subscription. While active, borrowing is included
     (no per-book fee). The very first month is billed at half price."""
+    PLAN_CHOICES = [
+    ('standard', 'Standard'),
+    ('premium', 'Premium'),
+]
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='subscription')
+    plan = models.CharField(
+        max_length=20,
+        choices=PLAN_CHOICES,
+        default='standard'
+    )
+
+    monthly_limit = models.PositiveIntegerField(default=3)
     is_active = models.BooleanField(default=True)
     started_at = models.DateTimeField(auto_now_add=True)
     current_period_end = models.DateField()

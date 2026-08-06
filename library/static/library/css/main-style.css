@@ -562,34 +562,232 @@ body {
 }
 
 /* Book Links */
-.book a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
+
+
+.book {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
+    transition: transform 0.3s;
+    flex: 0 0 190px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    height: 400px;
 }
 
-.book a img {
+.book:hover {
+    transform: translateY(-10px);
+}
+
+.book-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.book-link img {
     width: 100%;
-    height: 280px;
+    height: 220px;
     object-fit: contain;
     padding-top: 12px;
     display: block;
+    flex-shrink: 0;
 }
 
-.book a h3 {
-    padding: 18px 15px 8px;
+.book-link h3 {
+    padding: 12px 15px 4px;
     font-size: 16px;
     text-align: center;
     color: #3C1B0F;
+
+    /* Clamp to 2 lines so title length can never change card height */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 44px;
+}
+
+.book-link p {
+    padding: 0 15px 8px;
+    font-size: 13px;
+    color: #868859;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-footer {
+    /* Pushes price + Borrow button to the bottom of the card,
+       flush no matter how much space the link content above used */
+    margin-top: auto;
+    padding: 0 15px 15px;
+    flex-shrink: 0;
+}
+/* ===========================
+        BOOK CARD (fixed footer)
+        Replaces the old ".book a" / ".book a img" / ".book a h3" /
+        ".book a p" / ".price-tag" / "#borrow-btn" rules — every
+        card now has a consistent height and the price/Borrow
+        button always sit in the same place regardless of how
+        long the title or author name is.
+=========================== */
+
+.book {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
+    transition: transform 0.3s;
+    flex: 0 0 190px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+}
+
+.book:hover {
+    transform: translateY(-10px);
+}
+
+.book-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.book-link img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding-top: 12px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.book-link h3 {
+    padding: 12px 15px 4px;
+    font-size: 16px;
+    text-align: center;
+    color: #3C1B0F;
+
+    /* Clamp to 2 lines so title length can never change card height */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 44px;
+}
+
+.book-link p {
+    padding: 0 15px 8px;
+    font-size: 13px;
+    color: #868859;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-footer {
+    /* Pushes price + Borrow button to the bottom of the card,
+       flush no matter how much space the link content above used */
+    margin-top: auto;
+    padding: 0 15px 15px;
+    flex-shrink: 0;
 }
 
 .price-tag {
     display: block;
-    margin: -6px 15px 12px;
+    margin-bottom: 8px;
     font-size: 13px;
     font-weight: 700;
     color: #7E2625;
     text-align: center;
+}
+
+#borrow-btn {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    background: #7E2625;
+    color: #F1ECD8;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#borrow-btn:hover {
+    background: #292F17;
+    transform: translateY(-2px);
+}
+
+.waitlist-tag {
+    display: block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background: rgba(126, 38, 37, 0.1);
+    color: #7E2625;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .book {
+        flex: 0 0 150px;
+        height: 360px;
+    }
+
+    .book-link img {
+        height: 180px;
+    }
+}
+.price-tag {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #7E2625;
+    text-align: center;
+}
+
+
+
+.waitlist-tag {
+    display: block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background: rgba(126, 38, 37, 0.1);
+    color: #7E2625;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .book {
+        flex: 0 0 150px;
+        height: 360px;
+    }
+
+    .book-link img {
+        height: 180px;
+    }
 }
 
 .waitlist-tag {
@@ -604,12 +802,7 @@ body {
     text-align: center;
 }
 
-.book a p {
-    padding: 0 15px 18px;
-    font-size: 13px;
-    color: #868859;
-    text-align: center;
-}
+
 
 /* Footer */
 .footer {
@@ -814,24 +1007,7 @@ body {
 .menu-icon:hover {
     background: #292F17;
 }
-#borrow-btn {
-    display:block;
-    width:calc(100% - 30px);
-    margin:15px;
-    padding:12px;
-    background:#7E2625;
-    color:#F1ECD8;
-    text-align:center;
-    text-decoration:none;
-    border-radius:8px;
-    font-weight:600;
-    transition:.3s;
-}
 
-#borrow-btn:hover{
-    background:#292F17;
-    transform:translateY(-2px);
-}
 #library-btn{
     margin-left: 30px;
     margin-bottom: 30px;
@@ -848,4 +1024,59 @@ body {
 #library-btn:hover{
     background:#292F17;
     transform:translateY(-2px);
+}
+/* ===========================
+        SMALL-SCREEN FIXES
+=========================== */
+
+@media (max-width: 576px) {
+    .logo a {
+        font-size: 24px;
+    }
+
+    .logout-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    .hero-image {
+        min-height: 260px;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .about {
+        padding: 60px 0;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    .books-section {
+        padding: 50px 0;
+    }
+
+    .books-section h2 {
+        font-size: 28px;
+    }
+
+    .books-section > .container > p {
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .footer h3 {
+        font-size: 26px;
+    }
 }

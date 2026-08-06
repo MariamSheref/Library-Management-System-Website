@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Search{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'library/css/categories.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="category-page">
+    <div class="container">
+        {% if query %}
+            <h2>Results for "{{ query }}"</h2>
+            <p>{{ books|length }} book{{ books|length|pluralize }} found</p>
+        {% else %}
+            <h2>Search the library</h2>
+            <p>Type a title or author name above to search.</p>
+        {% endif %}
+
+        <div class="books-grid-static">
+            {% for book in books %}
+                {% include 'includes/_book_card.html' with book=book %}
+            {% empty %}
+                <p>No books matched your search.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

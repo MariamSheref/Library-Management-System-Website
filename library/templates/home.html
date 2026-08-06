@@ -11,7 +11,13 @@
             {% if categories %}
                 <a href="#{{ categories.0.slug }}" class="btn-primary">Learn more</a>
             {% endif %}
-            <i class="fas fa-arrow-down scroll-icon"></i>
+            {% if categories %}
+                <a href="#{{ categories.0.slug }}" class="scroll-link" aria-label="Scroll to books">
+                    <i class="fas fa-arrow-down scroll-icon"></i>
+                </a>
+            {% else %}
+                <i class="fas fa-arrow-down scroll-icon"></i>
+            {% endif %}
         </div>
         <div class="hero-image">
             <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80" alt="Books">
@@ -39,26 +45,34 @@
 
 <!-- Dynamic sections - one per category in the database -->
 {% for cat in mycategories %}
-<section class="books-section" id="{{ cat.value }}">
+<section class="books-section" id="{{ cat.slug }}">
     <div class="container">
         <h2>{{ cat.name }}</h2>
         <p>Explore our collection</p>
-        <div class="books-grid">
-            {% for book in cat.books %}
-                <div class="book">
-                    <a href="{% url 'book_detail' book.pk %}">
-                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
-                        <h3>{{ book.title }}</h3>
-                        <p>{{ book.author }}</p>
-                    </a>
-                </div>
-            {% empty %}
-                <p>No books added yet.</p>
-            {% endfor %}
-            <div class='btn'>
-                <a href="{% url 'category_books' cat.name cat.value %}"><button>View More</button></a>
+        <div class="books-scroller">
+            <button type="button" class="scroll-arrow prev" aria-label="Scroll left">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="books-grid">
+                {% for book in cat.books.all|slice:":8" %}
+                    {% include 'includes/_book_card.html' with book=book %}
+                {% empty %}
+                    <p>No books added yet.</p>
+                {% endfor %}
             </div>
+            <button type="button" class="scroll-arrow next" aria-label="Scroll right">
+                <i class="fas fa-chevron-right"></i>
+            </button>
         </div>
+        <div class="view-more-wrap">
+            <a href="{% url 'category_books' cat.slug %}"><button type="button">View More</button></a>
+        </div>
+    </div>
+</section>
+{% empty %}
+<section class="books-section">
+    <div class="container">
+        <p>No categories have been added yet.</p>
     </div>
 </section>
 {% endfor %}

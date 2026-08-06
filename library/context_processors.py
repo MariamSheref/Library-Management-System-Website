@@ -1,6 +1,7 @@
-from .models import Book
+from .models import Category
+
 
 def Categories(request):
     return {
-        'categories': Book.CATEGORY_CHOICES
+        'categories': Category.objects.all()
     }

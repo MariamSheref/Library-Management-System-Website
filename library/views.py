@@ -127,10 +127,13 @@ def book_detail(request, pk):
     is_first_ever_borrow = not BorrowRecord.objects.filter(user=request.user).exists()
     subscription = get_active_subscription(request.user)
 
+    waitlist_entry = Waitlist.objects.filter(user=request.user, book=book).first()
+
     context = {
         'book': book,
         'is_already_with_user': is_already_with_user,
         'is_on_waitlist': is_on_waitlist,
+        'is_notified': bool(waitlist_entry and waitlist_entry.notified),
         'waitlist_count': waitlist_count,
         'is_first_ever_borrow': is_first_ever_borrow,
         'has_subscription': subscription is not None,
@@ -180,8 +183,25 @@ def borrow_book(request, pk):
         price = Decimal('0.00')
         free_reason = "Your first book is on us!"
     elif subscription:
-        price = Decimal('0.00')
-        free_reason = "Included in your subscription."
+        period_start = subscription.current_period_end - timedelta(days=SUBSCRIPTION_PERIOD_DAYS)
+        borrows_this_period = BorrowRecord.objects.filter(
+            user=request.user,
+            borrow_date__gte=period_start,
+            price=Decimal('0.00'),
+        ).count()
+
+        if borrows_this_period < subscription.monthly_limit:
+            price = Decimal('0.00')
+            free_reason = (
+                f"Included in your subscription "
+                f"({borrows_this_period + 1}/{subscription.monthly_limit} this month)."
+            )
+        else:
+            price = book.borrow_price
+            free_reason = (
+                f"You've used all {subscription.monthly_limit} subscription borrows "
+                f"this month, so this one is billed at the regular price."
+            )
     else:
         price = book.borrow_price
         free_reason = None

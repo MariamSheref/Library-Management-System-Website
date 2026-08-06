@@ -328,3 +328,72 @@ body::before{
     color: #292F17;
     transform: translateY(-2px);
 }
+/* ===========================
+        MOBILE: SINGLE FORM ONLY
+=========================== */
+
+.mobile-switch {
+    display: none;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #868859;
+    text-align: center;
+}
+
+.mobile-switch a {
+    color: #7E2625;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .logo h1 {
+        font-size: 34px;
+    }
+
+    .container {
+        width: 100%;
+        min-height: auto;
+    }
+
+    /* The sliding overlay is a desktop-only trick — hide it on mobile */
+    .overlay-container {
+        display: none;
+    }
+
+    /* Both panels default to hidden; only the active one shows */
+    .form-container {
+        position: static;
+        width: 100%;
+        height: auto;
+        opacity: 1;
+        transform: none !important;
+        animation: none !important;
+        z-index: auto;
+        display: none;
+    }
+
+    .sign-in-container {
+        display: block;
+    }
+
+    .container.right-panel-active .sign-in-container {
+        display: none;
+    }
+
+    .container.right-panel-active .sign-up-container {
+        display: block;
+    }
+
+    .form-container form {
+        padding: 40px 30px;
+    }
+
+    .mobile-switch {
+        display: block;
+    }
+}

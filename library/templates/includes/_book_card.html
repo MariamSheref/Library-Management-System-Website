@@ -1,16 +1,19 @@
 <div class="book">
-    <a href="{% url 'book_detail' book.pk %}">
+    <a href="{% url 'book_detail' book.pk %}" class="book-link">
         <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
         <h3>{{ book.title }}</h3>
         <p>{{ book.author }}</p>
+    </a>
+    <div class="book-footer">
         <span class="price-tag">${{ book.borrow_price }}</span>
         <a href="{% url 'book_detail' book.pk %}" id="borrow-btn" class="back-btn">
             Borrow
-        </a>        {% if book.available_copies == 0 %}
+        </a>
+        {% if book.available_copies == 0 %}
             <span class="waitlist-tag">
                 <i class="fas fa-hourglass-half"></i>
                 {{ book.waitlist_entries.count }} waiting
             </span>
         {% endif %}
-    </a>
+    </div>
 </div>

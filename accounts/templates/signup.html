@@ -53,7 +53,7 @@
                 {% if form.password2.errors %}
                     <p style="color:#7E2625; font-size:12px; margin:-10px 0 12px; text-align:left;">{{ form.password2.errors.0 }}</p>
                 {% endif %}
-
+<p class="mobile-switch">Already have an account? <a href="{% url 'login' %}">Login</a></p>
                 <button type="submit" class="btn-primary">Register</button>
             </form>
         </div>

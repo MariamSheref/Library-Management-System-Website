@@ -12,9 +12,83 @@ from .models import Book, BorrowRecord, Category, Waitlist, Subscription
 BORROW_DURATION_DAYS = 14
 
 # Subscription terms
-MONTHLY_SUBSCRIPTION_PRICE = Decimal('10.00')
+# Subscription terms
 SUBSCRIPTION_PERIOD_DAYS = 30
+# (MONTHLY_SUBSCRIPTION_PRICE removed — pricing now lives on
+# Subscription.PLAN_PRICES / PLAN_LIMITS, keyed by plan.)
 
+
+@login_required
+def subscribe(request):
+    """Monthly subscription checkout. Two plans (standard/premium), each with
+    its own price and monthly borrow limit. First month is half price for
+    users who've never subscribed before; renewals/re-subscriptions are full
+    price."""
+    existing = Subscription.objects.filter(user=request.user).first()
+    is_first_time = existing is None
+
+    if existing and existing.is_currently_active():
+        messages.info(request, f"You're already subscribed until {existing.current_period_end}.")
+        return redirect('profile')
+
+    plan = request.POST.get('plan') or request.GET.get('plan') or Subscription.STANDARD
+    if plan not in Subscription.PLAN_PRICES:
+        plan = Subscription.STANDARD
+
+    full_price = Subscription.PLAN_PRICES[plan]
+    monthly_limit = Subscription.PLAN_LIMITS[plan]
+    price = full_price / 2 if is_first_time else full_price
+
+    if request.method == "POST":
+        errors = _validate_payment(request, price)
+
+        if errors:
+            for error in errors:
+                messages.error(request, error)
+        else:
+            payment_method = request.POST.get('payment_method') or BorrowRecord.CASH
+            period_end = timezone.now().date() + timedelta(days=SUBSCRIPTION_PERIOD_DAYS)
+
+            Subscription.objects.update_or_create(
+                user=request.user,
+                defaults={
+                    'plan': plan,
+                    'is_active': True,
+                    'current_period_end': period_end,
+                    'payment_method': payment_method,
+                    'last_price_paid': price,
+                },
+            )
+            messages.success(
+                request,
+                f"Subscribed to the {dict(Subscription.PLAN_CHOICES)[plan]} plan! "
+                f"Your membership is active until {period_end}."
+            )
+            return redirect('profile')
+
+    # Precompute both plans so the template can show a Standard-vs-Premium
+    # picker without recalculating pricing itself.
+    plans = [
+        {
+            'key': key,
+            'label': label,
+            'full_price': Subscription.PLAN_PRICES[key],
+            'price': Subscription.PLAN_PRICES[key] / 2 if is_first_time else Subscription.PLAN_PRICES[key],
+            'monthly_limit': Subscription.PLAN_LIMITS[key],
+        }
+        for key, label in Subscription.PLAN_CHOICES
+    ]
+
+    return render(request, "subscribe.html", {
+        "plan": plan,
+        "price": price,
+        "full_price": full_price,
+        "monthly_limit": monthly_limit,
+        "plans": plans,
+        "is_first_time": is_first_time,
+        "period_days": SUBSCRIPTION_PERIOD_DAYS,
+        "payment_choices": BorrowRecord.PAYMENT_METHOD_CHOICES,
+    })
 
 def get_user_total_late_fines(user):
     active_borrows = BorrowRecord.objects.filter(user=user, actual_return_date__isnull=True)
@@ -249,57 +323,6 @@ def borrow_book(request, pk):
         "duration_days": BORROW_DURATION_DAYS,
         "payment_choices": BorrowRecord.PAYMENT_METHOD_CHOICES,
     })
-
-
-@login_required
-def subscribe(request):
-    """Monthly subscription checkout. First month is half price for users
-    who've never subscribed before; renewals/re-subscriptions are full price."""
-    existing = Subscription.objects.filter(user=request.user).first()
-    is_first_time = existing is None
-
-    if is_first_time:
-        price = MONTHLY_SUBSCRIPTION_PRICE / 2
-    else:
-        price = MONTHLY_SUBSCRIPTION_PRICE
-
-    if existing and existing.is_currently_active():
-        messages.info(request, f"You're already subscribed until {existing.current_period_end}.")
-        return redirect('profile')
-
-    if request.method == "POST":
-        errors = _validate_payment(request, price)
-
-        if errors:
-            for error in errors:
-                messages.error(request, error)
-        else:
-            payment_method = request.POST.get('payment_method') or BorrowRecord.CASH
-            period_end = timezone.now().date() + timedelta(days=SUBSCRIPTION_PERIOD_DAYS)
-
-            Subscription.objects.update_or_create(
-                user=request.user,
-                defaults={
-                    'is_active': True,
-                    'current_period_end': period_end,
-                    'payment_method': payment_method,
-                    'last_price_paid': price,
-                },
-            )
-            messages.success(
-                request,
-                f"Subscribed! Your membership is active until {period_end}."
-            )
-            return redirect('profile')
-
-    return render(request, "subscribe.html", {
-        "price": price,
-        "full_price": MONTHLY_SUBSCRIPTION_PRICE,
-        "is_first_time": is_first_time,
-        "period_days": SUBSCRIPTION_PERIOD_DAYS,
-        "payment_choices": BorrowRecord.PAYMENT_METHOD_CHOICES,
-    })
-
 
 @login_required
 def join_waitlist(request, pk):

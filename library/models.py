@@ -108,15 +108,29 @@ class Waitlist(models.Model):
 class Subscription(models.Model):
     """A user's monthly subscription. While active, borrowing is included
     (no per-book fee). The very first month is billed at half price."""
+
+    STANDARD = 'standard'
+    PREMIUM = 'premium'
     PLAN_CHOICES = [
-    ('standard', 'Standard'),
-    ('premium', 'Premium'),
-]
+        (STANDARD, 'Standard'),
+        (PREMIUM, 'Premium'),
+    ]
+
+    # Single source of truth for what each plan costs and includes.
+    PLAN_PRICES = {
+        STANDARD: Decimal('150.00'),
+        PREMIUM: Decimal('250.00'),
+    }
+    PLAN_LIMITS = {
+        STANDARD: 3,
+        PREMIUM: 5,
+    }
+
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='subscription')
     plan = models.CharField(
         max_length=20,
         choices=PLAN_CHOICES,
-        default='standard'
+        default=STANDARD
     )
 
     monthly_limit = models.PositiveIntegerField(default=3)
@@ -126,8 +140,14 @@ class Subscription(models.Model):
     payment_method = models.CharField(max_length=10, choices=BorrowRecord.PAYMENT_METHOD_CHOICES, default=BorrowRecord.CASH)
     last_price_paid = models.DecimalField(max_digits=6, decimal_places=2, default=0)
 
+    def save(self, *args, **kwargs):
+        # Keep monthly_limit in sync with plan so it can never drift
+        # (e.g. a premium subscription accidentally left at limit=3).
+        self.monthly_limit = self.PLAN_LIMITS.get(self.plan, self.monthly_limit)
+        super().save(*args, **kwargs)
+
     def is_currently_active(self):
         return self.is_active and self.current_period_end >= datetime.date.today()
 
     def __str__(self):
-        return f"{self.user.username}'s subscription"
+        return f"{self.user.username}'s subscription ({self.get_plan_display()})"

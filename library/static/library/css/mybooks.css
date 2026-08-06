@@ -268,3 +268,18 @@
         text-align: center;
     }
 }
+#library-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #7E2625;
+    color: #F1ECD8;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    margin: 40px 0 30px 30px;
+    transition: all 0.3s;
+}
+#library-btn:hover {
+    background: #292F17;
+    transform: translateY(-2px);
+}

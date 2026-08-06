@@ -16,10 +16,14 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
+            <div class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <div class="logo">
+                <a href="{% url 'home' %}">BookLore</a>
+            </div>
             <ul class="nav-links">
-                <li><a href="{% url 'home' %}"
-                        class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
-                <li><a href="{% url 'home' %}#about">About</a></li>
                 <li class="dropdown">
                     <a href="#" class="dropbtn" id="categoriesBtn">
                         Categories <i class="fas fa-chevron-down"></i>
@@ -32,28 +36,6 @@
                         {% endfor %}
                     </div>
                 </li>
-                {% if request.user.is_authenticated %}
-                <li>
-                    <a href="{% url 'borrowed_books' %}"
-                        class="mybooks-link {% if request.resolver_match.url_name == 'borrowed_books' %}active{% endif %}">
-                        <i class="fas fa-bookmark"></i> My Books
-                        <span class="badge" id="badgeCount">{{ badge_count }}</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'profile' %}"
-                        class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
-                        <i class="fas fa-user"></i> Profile
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'subscribe' %}"
-                        class="{% if request.resolver_match.url_name == 'subscribe' %}active{% endif %}">
-                        <i class="fas fa-crown"></i> Subscribe
-                    </a>
-                </li>
-                {% endif %}
-                <li><a href="{% url 'home' %}#contact">Contact</a></li>
             </ul>
             <form class="search-box" action="{% url 'search' %}" method="get">
                 <i class="fas fa-search"></i>
@@ -65,12 +47,7 @@
             {% else %}
             <a href="{% url 'login' %}" class="logout-btn">Login</a>
             {% endif %}
-            <a href="{% url 'store' %}">
-                Store
-            </a>
-            <a href="{% url 'cart' %}">
-                Cart
-            </a>
+
         </div>
     </nav>
 
@@ -93,7 +70,56 @@
         {% endfor %}
     </div>
     {% endif %}
+    <div class="sidebar" id="sidebar">
 
+    <a href="{% url 'home' %}">
+        <i class="fas fa-home"></i>
+        Home
+    </a>
+
+    <a href="{% url 'home' %}#about">
+        <i class="fas fa-circle-info"></i>
+        About
+    </a>
+
+    {% if request.user.is_authenticated %}
+
+    <a href="{% url 'borrowed_books' %}">
+        <i class="fas fa-book"></i>
+        My Books
+    </a>
+
+    <a href="{% url 'profile' %}">
+        <i class="fas fa-user"></i>
+        Profile
+    </a>
+
+    <a href="{% url 'subscribe' %}">
+        <i class="fas fa-crown"></i>
+        Subscribe
+    </a>
+
+    <a href="{% url 'logout' %}">
+        <i class="fas fa-right-from-bracket"></i>
+        Logout
+    </a>
+
+    {% else %}
+
+    <a href="{% url 'login' %}">
+        <i class="fas fa-right-to-bracket"></i>
+        Login
+    </a>
+
+    {% endif %}
+
+    <a href="{% url 'home' %}#contact">
+        <i class="fas fa-phone"></i>
+        Contact
+    </a>
+
+    </div>
+    <div class="overlay" id="overlay"></div>
     <main>
         {% block content %}{% endblock %}
     </main>
@@ -142,7 +168,6 @@
                 }, 10000);
             });
         });
-
     </script>
     <script src="{% static 'library/js/main.js' %}"></script>
 </body>

@@ -18,14 +18,14 @@ body {
 
 /* Navigation */
 .navbar {
-    background: #F1ECD8;
+    background-color: #f7f1e3; 
     padding: 20px 0;
+    border-bottom: 2px solid #eae2cf;
     position: sticky;
     top: 0;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(41, 47, 23, 0.1);
 }
-
 .nav-container {
     max-width: 1300px;
     margin: 0 auto;
@@ -34,26 +34,211 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-}
+    }
 
 .nav-links {
+    display: none ;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 100%; 
+    left: 30px; 
+    width: 290px;
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid #eef2f5;
+    gap: 6px;
     list-style: none;
-    display: flex;
-    gap: 30px;
-    align-items: center;
+    margin: 5px 0 0 0;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+.nav-links.open {
+    display: flex ;
 }
 
-.nav-links a {
+.nav-links li {
+    width: 100%;
+}
+.nav-links li a {
     text-decoration: none;
-    color: #3C1B0F;
-    font-weight: 500;
-    font-size: 15px;
-    transition: color 0.3s;
+    color: #4a2c11;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+.nav-links li a:hover, .nav-links li a.active {
+    background-color: #f7f1e3;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+/* Menu Button Styling */
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #702525; 
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff; 
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(112, 37, 37, 0.15);
+    transition: background-color 0.2s, transform 0.1s;
+    z-index: 1001;
+}
+.menu-toggle:hover {
+    background-color: #591d1d; 
+}
+.menu-toggle:active {
+    transform: scale(0.98);
+}
+
+/* Search Box Layout */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 4px 14px;
+    width: 380px;
+    height: 44px;
+    border: 1px solid #eae2cf;
+    box-sizing: border-box;
+    position: relative;
+    flex: 1;
+}
+.search-submit-btn {
+    background: none;
+    border: none;
+    color: #7f8c8d;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search-box input {
+    border: none ;
+    outline: none ;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 12px 20px 12px 45px;
+    border-radius: 6px;
+    font-family: 'Poppins';
+    width: 100%;
+    font-size: 0.95rem;
+    color: #2c3e50;
+    background: transparent;
+}
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #868859;
+}
+.search-box input:focus {
+    border-color: #7E2625;
+} 
+
+/* Dropdown Item Wrapper */
+.dropdown-item-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.inner-dropdown-content {
+    display: none; 
+    flex-direction: column;
+    padding-left: 20px;
+    margin: 4px 0;
+    gap: 4px;
+    border-left: 2px solid #eae2cf;
+}
+
+.inner-dropdown-content.show-submenu {
+    display: flex;
+}
+.dropdown-link {
+    text-decoration: none;
+    color: #7f8c8d;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: block;
+}
+.dropdown-link:hover {
+    color: #702525;
+    background-color: #fff5f5;
+}
+.dropdown-link.disabled {
+    color: #bdc3c7;
+    font-style: italic;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    min-width: 240px;
+    box-shadow: 0 8px 25px rgba(41, 47, 23, 0.2);
+    border-radius: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+    z-index: 1001;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+.dropdown-content a {
+    padding: 14px 22px;
+    display: block;
+    color: #3C1B0F;
+    text-decoration: none;
+}
+
+.dropdown-content a:hover {
+    background: #F1ECD8;
     color: #7E2625;
+}
+
+.logout-btn {
+    padding: 10px 25px;
+    background: #7E2625;
+    color: #F1ECD8;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.logout-btn:hover {
+    background: #292F17;
 }
 
 /* alert messages */
@@ -79,7 +264,6 @@ body {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     border-left: 5px solid transparent;
 
-    /* أنيميشن الدخول: ينزلق البوكس من اليمين إلى اليسار عند الظهور */
     animation: slideInLeft 0.4s ease-out forwards;
 }
 
@@ -135,7 +319,6 @@ body {
     background-color: #fffbf2;
 }
 
-/* أنيميشن ظهور البوكس وانزلاقه من اليمين*/
 @keyframes slideInLeft {
     0% {
         transform: translateX(120%);
@@ -148,7 +331,6 @@ body {
     }
 }
 
-/* أنيميشن الاختفاء التدريجي والمائل لأسفل قليلاً */
 @keyframes fadeOutBlur {
     0% {
         opacity: 1;
@@ -164,87 +346,6 @@ body {
         margin-top: 0;
         overflow: hidden;
     }
-}
-
-/* Dropdown */
-.dropdown {
-    position: relative;
-}
-
-.dropbtn {
-    cursor: pointer;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: #fff;
-    min-width: 240px;
-    box-shadow: 0 8px 25px rgba(41, 47, 23, 0.2);
-    border-radius: 8px;
-    margin-top: 10px;
-    overflow: hidden;
-    z-index: 1001;
-}
-
-.dropdown-content.show {
-    display: block;
-}
-
-.dropdown-content a {
-    padding: 14px 22px;
-    display: block;
-    color: #3C1B0F;
-    text-decoration: none;
-}
-
-.dropdown-content a:hover {
-    background: #F1ECD8;
-    color: #7E2625;
-}
-
-/* Search */
-.search-box {
-    position: relative;
-    flex: 1;
-    max-width: 350px;
-}
-
-.search-box i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #868859;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 12px 20px 12px 45px;
-    border: 2px solid rgba(60, 27, 15, 0.1);
-    border-radius: 6px;
-    font-family: 'Poppins';
-    outline: none;
-}
-
-.search-box input:focus {
-    border-color: #7E2625;
-}
-
-.logout-btn {
-    padding: 10px 25px;
-    background: #7E2625;
-    color: #F1ECD8;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: background 0.3s;
-}
-
-.logout-btn:hover {
-    background: #292F17;
 }
 
 /* My Books Link */

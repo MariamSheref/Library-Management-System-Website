@@ -14,52 +14,68 @@
 <!-- Navigation -->
 <nav class="navbar">
     <div class="nav-container">
-        <ul class="nav-links">
-            <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
-            <li><a href="{% url 'home' %}#about">About</a></li>
-            <li class="dropdown">
-                <a href="#" class="dropbtn" id="categoriesBtn">
-                    Categories <i class="fas fa-chevron-down"></i>
-                </a>
-                <div class="dropdown-content" id="dropdownMenu">
-                    {% for cat in categories %}
-                        <a class="dropdown-item" href="{% url 'category_books' cat.slug %}">{{ cat.name }}</a>
-                    {% empty %}
-                        <span class="dropdown-item">No categories yet</span>
-                    {% endfor %}
-                </div>
-            </li>
-            {% if request.user.is_authenticated %}
-            <li>
-                <a href="{% url 'borrowed_books' %}" class="mybooks-link {% if request.resolver_match.url_name == 'borrowed_books' %}active{% endif %}">
-                    <i class="fas fa-bookmark"></i> My Books
-                    <span class="badge" id="badgeCount">{{ badge_count }}</span>
-                </a>
-            </li>
-            <li>
-                <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
-                    <i class="fas fa-user"></i> Profile
-                </a>
-            </li>
-            <li>
-                <a href="{% url 'subscribe' %}" class="{% if request.resolver_match.url_name == 'subscribe' %}active{% endif %}">
-                    <i class="fas fa-crown"></i> Subscribe
-                </a>
-            </li>
-            {% endif %}
-            <li><a href="{% url 'home' %}#contact">Contact</a></li>
-        </ul>
+        
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i> Menu
+        </button>
+
+        <!-- Search Box -->
         <form class="search-box" action="{% url 'search' %}" method="get">
             <i class="fas fa-search"></i>
             <input type="text" name="q" id="searchInput" placeholder="Search by book or author..." value="{{ request.GET.q }}">
         </form>
-        {% if request.user.is_authenticated %}
-            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
-        {% else %}
-            <a href="{% url 'login' %}" class="logout-btn">Login</a>
-        {% endif %}
+
+        <div class="auth-container">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="logout-btn">Login</a>
+            {% endif %}
+        </div>
+
+        <!-- Dropdown Menu -->
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+            <li><a href="{% url 'home' %}#about">About</a></li>
+            
+            <!-- Categories Block -->
+            <li class="dropdown-item-wrapper">
+                <a href="#" class="dropbtn" id="categoriesBtn">
+                    Categories <i class="fas fa-chevron-down" id="arrowIcon"></i>
+                </a>
+                <div class="inner-dropdown-content" id="dropdownMenu">
+                    {% for cat in categories %}
+                        <a class="dropdown-link" href="{% url 'category_books' cat.slug %}">{{ cat.name }}</a>
+                    {% empty %}
+                        <span class="dropdown-link disabled">No categories yet</span>
+                    {% endfor %}
+                </div>
+            </li>
+
+            {% if request.user.is_authenticated %}
+                <li>
+                    <a href="{% url 'borrowed_books' %}" class="mybooks-link {% if request.resolver_match.url_name == 'borrowed_books' %}active{% endif %}">
+                        <i class="fas fa-bookmark"></i> My Books
+                        <span class="badge" id="badgeCount">{{ badge_count }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'subscribe' %}" class="{% if request.resolver_match.url_name == 'subscribe' %}active{% endif %}">
+                        <i class="fas fa-crown"></i> Subscribe
+                    </a>
+                </li>
+            {% endif %}
+            <li><a href="{% url 'home' %}#contact">Contact</a></li>
+        </ul>
+
     </div>
 </nav>
+
 
 {% if messages %}
     <div class="toast-container">
@@ -116,20 +132,72 @@
     });
 
     document.addEventListener("DOMContentLoaded", function () {
-        // جلب جميع بوكسات التنبيهات الموجودة في الصفحة
         const toasts = document.querySelectorAll('.toast-box');
         
         toasts.forEach(function (toast) {
-            // بعد مرور 4500 مللي ثانية (4.5 ثانية) نفعّل أنيميشن الاختفاء
+            
             setTimeout(function () {
                 toast.classList.add('fade-out');
                 
-                // بعد انتهاء أنيميشن الاختفاء تماماً (نصف ثانية إضافية) نقوم بحذف العنصر من الـ HTML
                 setTimeout(function () {
                     toast.remove();
                 }, 600); 
                 
             }, 10000);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        const categoriesBtn = document.getElementById("categoriesBtn");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        const toggleIcon = menuToggle.querySelector("i");
+        const arrowIcon = document.getElementById("arrowIcon");
+
+        // 1. Open/Close the Main Menu Drawer
+        menuToggle.addEventListener("click", function (event) {
+            event.stopPropagation(); 
+            navLinks.classList.toggle("open");
+
+            if (navLinks.classList.contains("open")) {
+                toggleIcon.className = "fas fa-times";
+            } else {
+                toggleIcon.className = "fas fa-bars";
+                dropdownMenu.classList.remove("show-submenu"); 
+                arrowIcon.className = "fas fa-chevron-down";
+            }
+        });
+
+        // 2. Open/Close Categories Dropdown List safely
+        categoriesBtn.addEventListener("click", function (event) {
+            event.preventDefault();  
+            event.stopPropagation();
+            
+            dropdownMenu.classList.toggle("show-submenu");
+
+            if (dropdownMenu.classList.contains("show-submenu")) {
+                arrowIcon.className = "fas fa-chevron-up";
+            } else {
+                arrowIcon.className = "fas fa-chevron-down";
+            }
+        });
+
+        // 3. Keep menu open when clicking inside the categories links 
+        dropdownMenu.addEventListener("click", function (event) {
+            if (!event.target.classList.contains("dropdown-link")) {
+                event.stopPropagation();
+            }
+        });
+
+        // 4. (Closes everything if you click completely outside)
+        window.addEventListener("click", function (event) {
+            if (navLinks.classList.contains("open")) {
+                navLinks.classList.remove("open");
+                dropdownMenu.classList.remove("show-submenu");
+                toggleIcon.className = "fas fa-bars";
+                arrowIcon.className = "fas fa-chevron-down";
+            }
         });
     });
 

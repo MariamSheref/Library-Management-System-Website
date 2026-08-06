@@ -41,7 +41,9 @@
                     <div class="book-info">
                         <h3>{{ record.book.title }}</h3>
                         <p class="author">{{ record.book.author }}</p>
-                        <span class="category">{{ record.book.get_category_display }}</span>
+                        {% if record.book.category %}
+                            <span class="category">{{ record.book.category.name }}</span>
+                        {% endif %}
                         {% if record.return_date < today %}
                             <div class="overdue-tag">Overdue</div>
                         {% endif %}

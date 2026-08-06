@@ -1,15 +1,94 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Borrow {{ book.title }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'library/css/borrow.css' %}">
+{% endblock %}
 {% block content %}
-<section class="borrow-section">
-    <h1>Borrow "{{ book.title }}"</h1>
-    <form method="post" class="borrow-form">
-        {% csrf_token %}
-        <label>Borrow Date</label>
-        {{ form.borrow_date }}
-        <label>Return Date</label>
-        {{ form.return_date }}
-        <button type="submit" class="btn-primary">Confirm Borrow</button>
-    </form>
+
+<a href="{% url 'book_detail' book.pk %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Book</a>
+
+<section class="checkout-page">
+    <div class="checkout-container">
+
+        <!-- Order summary -->
+        <div class="checkout-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-book">
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+                <div>
+                    <h3>{{ book.title }}</h3>
+                    <p class="author">By {{ book.author }}</p>
+                    {% if book.category %}
+                        <span class="category">{{ book.category.name }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="summary-row">
+                <span>Borrow Date</span>
+                <strong>{{ borrow_date }}</strong>
+            </div>
+            <div class="summary-row">
+                <span>Return By</span>
+                <strong>{{ return_date }}</strong>
+            </div>
+            <div class="summary-row">
+                <span>Duration</span>
+                <strong>{{ duration_days }} days</strong>
+            </div>
+            <div class="summary-row total">
+                <span>Total Due</span>
+                <strong>${{ price }}</strong>
+            </div>
+
+            {% if free_reason %}
+                <p class="summary-note free-banner">
+                    <i class="fas fa-gift"></i>
+                    {{ free_reason }}
+                </p>
+            {% else %}
+                <p class="summary-note">
+                    <i class="fas fa-circle-info"></i>
+                    Late returns are charged $5/day after the return date.
+                </p>
+            {% endif %}
+        </div>
+
+        <!-- Payment form -->
+        <div class="checkout-payment">
+            {% if free_reason %}
+                <h2>Confirm Borrow</h2>
+                <form method="POST" class="payment-form">
+                    {% csrf_token %}
+                    <p class="summary-note free-banner">
+                        <i class="fas fa-gift"></i>
+                        No payment needed — {{ free_reason|lower }}
+                    </p>
+                    <button type="submit" class="confirm-btn">
+                        <i class="fas fa-book-reader"></i> Confirm Borrow
+                    </button>
+                </form>
+            {% else %}
+                <h2>Payment Details</h2>
+                <form method="POST" class="payment-form">
+                    {% csrf_token %}
+
+                    {% include 'includes/_payment_method.html' %}
+
+                    <button type="submit" class="confirm-btn">
+                        <i class="fas fa-lock"></i> Confirm &amp; Pay ${{ price }}
+                    </button>
+
+                    <p class="payment-disclaimer">
+                        <i class="fas fa-shield-halved"></i>
+                        This is a demo checkout — no real payment is processed.
+                    </p>
+                </form>
+            {% endif %}
+        </div>
+
+    </div>
 </section>
+
 {% endblock %}

@@ -1,65 +1,24 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}{{ category|title }}{% endblock %}
+{% block title %}{{ category.name }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'library/css/categories.css' %}">
 {% endblock %}
 {% block content %}
 
-<h2>{{ category }}</h2>
+<section class="category-page">
+    <div class="container">
+        <h2>{{ category.name }}</h2>
+        <p>Explore our collection</p>
 
-<div class="books-container">
-    {% for book in books %}
- feature/overdue-tracking
-        <div class="book-card">
-            <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
-            <h3>{{ book.title }}</h3>
-            <p><strong>Author:</strong> {{ book.author }}</p>
-            <a href="{% url 'book_detail' book.pk %}">
-                View Details
-            </a>
-            <form action="{% url 'borrow_book' book.pk %}" method="post">
-                {% csrf_token %}
-                {% if book.available_copies > 0 %}
-                    <button type="submit" class="borrow-btn">
-                        Borrow
-                    </button>
-                {% else %}
-                    <button type="submit" class="borrow-btn" disabled>
-                        Out of Stock
-                    </button>
-                {% endif %}
-            </form>
+        <div class="books-grid-static">
+            {% for book in books %}
+                {% include 'includes/_book_card.html' with book=book %}
+            {% empty %}
+                <p>No books found in this category.</p>
+            {% endfor %}
         </div>
-
-        <a href="{% url 'book_detail' book.pk %}">
-            <div class="book-card">
-                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
-                <h3>{{ book.title }}</h3>
-                <p><strong>Author:</strong> {{ book.author }}</p>
-                <p>{{ book.description}}</p>
-                <p><strong>Available Copies:</strong> {{book.available_copies}}</p>
-                <a href="{% url 'book_detail' book.pk %}">
-                    View Details
-                </a>
-                <form action="{% url 'borrow_book' book.pk %}" method="post">
-                    {% csrf_token %}
-                    {% if book.available_copies > 0 %}
-                        <button type="submit" class="borrow-btn">
-                            Borrow
-                        </button>
-                    {% else %}
-                        <button type="submit" class="borrow-btn" disabled>
-                            Out of Stock
-                        </button>
-                    {% endif %}
-                </form>
-            </div>
-        </a>
- main
-    {% empty %}
-        <h3>No books found in this category.</h3>
-    {% endfor %}
-</div>
+    </div>
+</section>
 
 {% endblock %}

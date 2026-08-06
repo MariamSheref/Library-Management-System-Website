@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Subscribe{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'library/css/borrow.css' %}">
+{% endblock %}
+{% block content %}
+
+<a href="{% url 'profile' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Profile</a>
+
+<section class="checkout-page">
+    <div class="checkout-container">
+
+        <!-- Plan summary -->
+        <div class="checkout-summary">
+            <h2>BookLore Monthly Membership</h2>
+            <p class="summary-note" style="margin-top:0; margin-bottom:20px;">
+                Borrow any book with no per-book fee for {{ period_days }} days, renewable monthly.
+            </p>
+
+            {% if is_first_time %}
+                <div class="summary-row">
+                    <span>Regular Price</span>
+                    <strong style="text-decoration:line-through; color:#868859;">${{ full_price }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>First Month Offer</span>
+                    <strong>50% off</strong>
+                </div>
+            {% endif %}
+
+            <div class="summary-row total">
+                <span>Due Today</span>
+                <strong>${{ price }}</strong>
+            </div>
+
+            {% if is_first_time %}
+                <p class="summary-note free-banner">
+                    <i class="fas fa-gift"></i>
+                    Welcome offer — your first month is half price!
+                </p>
+            {% else %}
+                <p class="summary-note">
+                    <i class="fas fa-circle-info"></i>
+                    Renews at ${{ full_price }}/month after this period.
+                </p>
+            {% endif %}
+        </div>
+
+        <!-- Payment form -->
+        <div class="checkout-payment">
+            <h2>Payment Details</h2>
+            <form method="POST" class="payment-form">
+                {% csrf_token %}
+
+                {% include 'includes/_payment_method.html' %}
+
+                <button type="submit" class="confirm-btn">
+                    <i class="fas fa-lock"></i> Subscribe for ${{ price }}
+                </button>
+
+                <p class="payment-disclaimer">
+                    <i class="fas fa-shield-halved"></i>
+                    This is a demo checkout — no real payment is processed.
+                </p>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

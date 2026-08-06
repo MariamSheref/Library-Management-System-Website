@@ -22,24 +22,42 @@
                     Categories <i class="fas fa-chevron-down"></i>
                 </a>
                 <div class="dropdown-content" id="dropdownMenu">
-                    {% for value, name in categories %}
-                        <a class="dropdown-item" href="{% url 'category_books' name value %}">{{ name }}</a>
+                    {% for cat in categories %}
+                        <a class="dropdown-item" href="{% url 'category_books' cat.slug %}">{{ cat.name }}</a>
+                    {% empty %}
+                        <span class="dropdown-item">No categories yet</span>
                     {% endfor %}
                 </div>
             </li>
+            {% if request.user.is_authenticated %}
             <li>
                 <a href="{% url 'borrowed_books' %}" class="mybooks-link {% if request.resolver_match.url_name == 'borrowed_books' %}active{% endif %}">
                     <i class="fas fa-bookmark"></i> My Books
                     <span class="badge" id="badgeCount">{{ badge_count }}</span>
                 </a>
             </li>
+            <li>
+                <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'subscribe' %}" class="{% if request.resolver_match.url_name == 'subscribe' %}active{% endif %}">
+                    <i class="fas fa-crown"></i> Subscribe
+                </a>
+            </li>
+            {% endif %}
             <li><a href="{% url 'home' %}#contact">Contact</a></li>
         </ul>
-        <div class="search-box">
+        <form class="search-box" action="{% url 'search' %}" method="get">
             <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Search by book or author...">
-        </div>
-        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+            <input type="text" name="q" id="searchInput" placeholder="Search by book or author..." value="{{ request.GET.q }}">
+        </form>
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="logout-btn">Login</a>
+        {% endif %}
     </div>
 </nav>
 

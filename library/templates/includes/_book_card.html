@@ -1,0 +1,14 @@
+<div class="book">
+    <a href="{% url 'book_detail' book.pk %}">
+        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.author }}</p>
+        <span class="price-tag">${{ book.borrow_price }}</span>
+        {% if book.available_copies == 0 %}
+            <span class="waitlist-tag">
+                <i class="fas fa-hourglass-half"></i>
+                {{ book.waitlist_entries.count }} waiting
+            </span>
+        {% endif %}
+    </a>
+</div>

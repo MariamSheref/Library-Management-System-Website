@@ -1,8 +1,102 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Profile{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'library/css/mybooks.css' %}">
+<link rel="stylesheet" href="{% static 'library/css/profile.css' %}">
+{% endblock %}
 {% block content %}
-<section class="library-section">
-    <h1>{{ request.user.username }}'s Profile</h1>
-    <p>Email: {{ request.user.email }}</p>
+
+<section class="mybooks-page">
+    <div class="container">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-header-text">
+                <h1>{{ request.user.username }}</h1>
+                <p>Member since {{ request.user.date_joined|date:"F Y" }}</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-book"></i>
+                <div class="number">{{ total }}</div>
+                <div class="label">Total Borrowed</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="number">{{ active }}</div>
+                <div class="label">Currently Borrowed</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="number">{{ overdue }}</div>
+                <div class="label">Overdue</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-dollar-sign"></i>
+                <div class="number">${{ total_fines }}</div>
+                <div class="label">Unpaid Fines</div>
+            </div>
+        </div>
+
+        <!-- Subscription -->
+        <div class="subscription-card {% if subscription %}active{% endif %}">
+            {% if subscription %}
+                <div>
+                    <h3><i class="fas fa-crown"></i> Active Membership</h3>
+                    <p>Renews / expires on {{ subscription.current_period_end }}</p>
+                </div>
+                <span class="subscription-badge">Active</span>
+            {% else %}
+                <div>
+                    <h3><i class="fas fa-crown"></i> Not Subscribed</h3>
+                    <p>Get unlimited borrowing with no per-book fee. First month is 50% off!</p>
+                </div>
+                <a href="{% url 'subscribe' %}" class="profile-action-btn">Subscribe Now</a>
+            {% endif %}
+        </div>
+
+        <!-- Edit Profile -->
+        <div class="profile-edit-card">
+            <h2>Edit Profile</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        {{ form.first_name }}
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        {{ form.last_name }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <p class="field-error">{{ form.email.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'borrowed_books' %}" class="profile-action-btn">
+                <i class="fas fa-bookmark"></i> View My Books
+            </a>
+            <a href="{% url 'logout' %}" class="profile-action-btn logout">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+
+    </div>
 </section>
+
 {% endblock %}

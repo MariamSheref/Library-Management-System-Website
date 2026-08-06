@@ -1,8 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -73,7 +78,7 @@ body {
     background: #ffffff;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     border-left: 5px solid transparent;
-    
+
     /* أنيميشن الدخول: ينزلق البوكس من اليمين إلى اليسار عند الظهور */
     animation: slideInLeft 0.4s ease-out forwards;
 }
@@ -103,6 +108,7 @@ body {
     padding: 0 5px;
     transition: color 0.2s;
 }
+
 .toast-close-btn:hover {
     color: #34495e;
 }
@@ -135,11 +141,12 @@ body {
         transform: translateX(120%);
         opacity: 0;
     }
+
     100% {
         transform: translateX(0);
         opacity: 1;
     }
-} 
+}
 
 /* أنيميشن الاختفاء التدريجي والمائل لأسفل قليلاً */
 @keyframes fadeOutBlur {
@@ -147,6 +154,7 @@ body {
         opacity: 1;
         transform: translateY(0);
     }
+
     100% {
         opacity: 0;
         transform: translateY(-20px);
@@ -295,6 +303,7 @@ body {
     font-size: 56px;
     font-weight: 900;
     background: linear-gradient(135deg, #292F17, #868859);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 25px;
@@ -305,6 +314,7 @@ body {
     line-height: 1.8;
     margin-bottom: 35px;
 }
+
 .btn-primary {
     display: inline-block;
     padding: 14px 35px;
@@ -316,19 +326,31 @@ body {
     width: fit-content;
     transition: transform 0.3s;
 }
+
 .btn-primary:hover {
     transform: translateY(-2px);
 }
+
 .scroll-icon {
     margin-top: 40px;
     font-size: 28px;
     animation: bounce 2s infinite;
+    display: inline-block;
 }
+
+.scroll-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .hero-image {
     position: relative;
     min-height: 500px;
     overflow: hidden;
 }
+
 .hero-image img {
     width: 100%;
     height: 100%;
@@ -337,6 +359,7 @@ body {
     top: 0;
     left: 0;
 }
+
 .wave-shape {
     position: absolute;
     left: 0;
@@ -345,6 +368,7 @@ body {
     height: 100%;
     z-index: 2;
 }
+
 /* Sections */
 .container {
     max-width: 1200px;
@@ -353,8 +377,9 @@ body {
 }
 
 .about {
-    padding: 80px 0;
-    background: #292F17;      /* ← اللون الجديد للباكجروند، غيريه براحتك */
+    padding: 110px 0;
+    /* ← غيّري الرقمين دول لو عايزة الـ section أطول/أقصر */
+    background: #292F17;
 }
 
 .about-container {
@@ -375,14 +400,16 @@ body {
 
 .about-image img {
     width: 100%;
-    height: 350px;
+    height: 460px;
+    /* ← وده اللي بيتحكم في ارتفاع صورة الـ about */
     object-fit: cover;
     display: block;
 }
 
 .about-text h2 {
     font-size: 42px;
-    color: #F1ECD8;            /* لون فاتح عشان يبان فوق الباكجروند الغامق */
+    color: #F1ECD8;
+    /* لون فاتح عشان يبان فوق الباكجروند الغامق */
     margin-bottom: 20px;
 }
 
@@ -399,16 +426,20 @@ body {
         grid-template-columns: 1fr;
         gap: 30px;
     }
+
     .about-image img {
-        height: 250px;
+        height: 300px;
     }
 }
+
 .books-section {
     padding: 80px 0;
 }
+
 .books-section.alt {
     background: rgba(134, 136, 89, 0.15);
 }
+
 .books-section h2 {
     font-size: 42px;
     color: #292F17;
@@ -422,11 +453,25 @@ body {
     margin-bottom: 50px;
 }
 
-/* Books Grid */
+/* Books Row (horizontal scroll) */
+.books-scroller {
+    position: relative;
+}
+
 .books-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
     gap: 25px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    padding: 6px 6px 20px;
+    /* hide scrollbar but keep it scrollable */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.books-grid::-webkit-scrollbar {
+    display: none;
 }
 
 .book {
@@ -435,10 +480,86 @@ body {
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
     transition: transform 0.3s;
+    flex: 0 0 190px;
+    scroll-snap-align: start;
 }
 
 .book:hover {
     transform: translateY(-10px);
+}
+
+.scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #292F17;
+    color: #F1ECD8;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(41, 47, 23, 0.25);
+    z-index: 5;
+    transition: background 0.3s, opacity 0.2s;
+}
+
+.scroll-arrow:hover {
+    background: #7E2625;
+}
+
+.scroll-arrow.prev {
+    left: -18px;
+}
+
+.scroll-arrow.next {
+    right: -18px;
+}
+
+.scroll-arrow[disabled] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.view-more-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.view-more-wrap a {
+    text-decoration: none;
+}
+
+.view-more-wrap button {
+    padding: 12px 32px;
+    background: transparent;
+    border: 2px solid #7E2625;
+    color: #7E2625;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.view-more-wrap button:hover {
+    background: #7E2625;
+    color: #F1ECD8;
+}
+
+@media (max-width: 768px) {
+    .scroll-arrow {
+        display: none;
+    }
+
+    .book {
+        flex: 0 0 150px;
+    }
 }
 
 /* Book Links */
@@ -451,8 +572,8 @@ body {
 .book a img {
     width: 100%;
     height: 280px;
-    object-fit: contain;   
-    padding-top: 12px;         
+    object-fit: contain;
+    padding-top: 12px;
     display: block;
 }
 
@@ -461,6 +582,27 @@ body {
     font-size: 16px;
     text-align: center;
     color: #3C1B0F;
+}
+
+.price-tag {
+    display: block;
+    margin: -6px 15px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #7E2625;
+    text-align: center;
+}
+
+.waitlist-tag {
+    display: block;
+    margin: 0 15px 15px;
+    padding: 5px 10px;
+    background: rgba(126, 38, 37, 0.1);
+    color: #7E2625;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
 }
 
 .book a p {
@@ -508,22 +650,40 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 1200px) {
-    .books-grid { grid-template-columns: repeat(3, 1fr); }
-}
 @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(10px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
 }
+
 @media (max-width: 968px) {
-    .nav-container { flex-wrap: wrap; }
-    .search-box { order: 3; max-width: 100%; width: 100%; }
-    .hero-container { grid-template-columns: 1fr; }
-    .hero-text h1 { font-size: 40px; }
-    .books-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+    }
 }
 
 @media (max-width: 576px) {
-    .books-grid { grid-template-columns: 1fr; }
-    .hero-text { padding: 40px 30px; }
+    .hero-text {
+        padding: 40px 30px;
+    }
 }

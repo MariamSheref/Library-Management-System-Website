@@ -34,4 +34,68 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // ===============================
+    // Horizontal book row scrolling
+    // ===============================
+
+    const scrollers = document.querySelectorAll(".books-scroller");
+
+    scrollers.forEach(function (scroller) {
+
+        const track = scroller.querySelector(".books-grid");
+        const prevBtn = scroller.querySelector(".scroll-arrow.prev");
+        const nextBtn = scroller.querySelector(".scroll-arrow.next");
+
+        if (!track || !prevBtn || !nextBtn) return;
+
+        function scrollAmount() {
+            // scroll roughly one "page" of visible cards at a time
+            return track.clientWidth * 0.8;
+        }
+
+        function updateArrows() {
+            const maxScroll = track.scrollWidth - track.clientWidth - 1;
+            prevBtn.disabled = track.scrollLeft <= 0;
+            nextBtn.disabled = track.scrollLeft >= maxScroll || maxScroll <= 0;
+        }
+
+        prevBtn.addEventListener("click", function () {
+            track.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
+        });
+
+        nextBtn.addEventListener("click", function () {
+            track.scrollBy({ left: scrollAmount(), behavior: "smooth" });
+        });
+
+        track.addEventListener("scroll", updateArrows);
+        window.addEventListener("resize", updateArrows);
+
+        updateArrows();
+    });
+
+    // ===============================
+    // Payment method toggle (borrow + subscribe checkout pages)
+    // ===============================
+
+    const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+    const cardFields = document.getElementById('cardFields');
+    const paypalNote = document.getElementById('paypalNote');
+    const cashNote = document.getElementById('cashNote');
+
+    function updatePaymentUI() {
+        const selected = document.querySelector('input[name="payment_method"]:checked');
+        if (!selected) return;
+
+        if (cardFields) cardFields.style.display = selected.value === 'visa' ? 'block' : 'none';
+        if (paypalNote) paypalNote.style.display = selected.value === 'paypal' ? 'block' : 'none';
+        if (cashNote) cashNote.style.display = selected.value === 'cash' ? 'block' : 'none';
+    }
+
+    if (paymentRadios.length) {
+        paymentRadios.forEach(function (radio) {
+            radio.addEventListener('change', updatePaymentUI);
+        });
+        updatePaymentUI();
+    }
+
 });

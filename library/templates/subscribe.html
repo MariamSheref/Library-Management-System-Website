@@ -6,7 +6,7 @@
 {% endblock %}
 {% block content %}
 
-<a href="{% url 'profile' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Profile</a>
+<a href="{% url 'profile' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Go to Profile</a>
 
 <section class="checkout-page">
     <div class="checkout-container">
@@ -15,8 +15,24 @@
         <div class="checkout-summary">
             <h2>BookLore Monthly Membership</h2>
             <p class="summary-note" style="margin-top:0; margin-bottom:20px;">
-                Borrow any book with no per-book fee for {{ period_days }} days, renewable monthly.
+                Borrow books with no per-book fee for {{ period_days }} days, renewable monthly.
             </p>
+
+            <!-- Plan picker -->
+            <div class="plan-picker">
+                {% for p in plans %}
+                <a href="?plan={{ p.key }}" class="plan-card {% if plan == p.key %}selected{% endif %}">
+                    <span class="plan-card-name">{{ p.label }}</span>
+                    <span class="plan-card-price">${{ p.price }}<small>/mo</small></span>
+                    <span class="plan-card-limit">
+                        <i class="fas fa-book"></i> {{ p.monthly_limit }} books / month
+                    </span>
+                    {% if plan == p.key %}
+                    <span class="plan-card-badge"><i class="fas fa-circle-check"></i> Selected</span>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
 
             {% if is_first_time %}
                 <div class="summary-row">
@@ -52,17 +68,13 @@
             <h2>Payment Details</h2>
             <form method="POST" class="payment-form">
                 {% csrf_token %}
+                <input type="hidden" name="plan" value="{{ plan }}">
 
                 {% include 'includes/_payment_method.html' %}
 
                 <button type="submit" class="confirm-btn">
                     <i class="fas fa-lock"></i> Subscribe for ${{ price }}
                 </button>
-
-                <p class="payment-disclaimer">
-                    <i class="fas fa-shield-halved"></i>
-                    This is a demo checkout — no real payment is processed.
-                </p>
             </form>
         </div>
 

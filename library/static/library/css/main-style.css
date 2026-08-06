@@ -447,12 +447,11 @@ body {
     margin-bottom: 15px;
 }
 
-.books-section p {
+.books-section > .container > p {
     text-align: center;
     color: #868859;
     margin-bottom: 50px;
 }
-
 /* Books Row (horizontal scroll) */
 .books-scroller {
     position: relative;
@@ -686,4 +685,167 @@ body {
     .hero-text {
         padding: 40px 30px;
     }
+}
+/* ===========================
+        HAMBURGER MENU ICON
+=========================== */
+
+.menu-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #7E2625;
+    color: #F1ECD8;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+
+.menu-icon:hover {
+    background: #292F17;
+}
+
+/* ===========================
+        SIDEBAR
+=========================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100vh;
+    background: #FDFBF7;
+    box-shadow: 6px 0 30px rgba(0, 0, 0, .18);
+    padding-top: 90px;
+    transition: left 0.35s;
+    z-index: 1001;
+    overflow-y: auto;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 28px;
+    text-decoration: none;
+    color: #3C1B0F;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #F1ECD8;
+    color: #7E2625;
+    padding-left: 38px;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #868859;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #F1ECD8;
+}
+
+/* ===========================
+        OVERLAY
+=========================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+.logo {
+    flex-shrink: 0;
+}
+
+.logo a {
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #292F17, #868859);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+ 
+/* ===========================
+        HAMBURGER MENU ICON
+=========================== */
+ 
+.menu-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #7E2625;
+    color: #F1ECD8;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+ 
+.menu-icon:hover {
+    background: #292F17;
+}
+#borrow-btn {
+    display:block;
+    width:calc(100% - 30px);
+    margin:15px;
+    padding:12px;
+    background:#7E2625;
+    color:#F1ECD8;
+    text-align:center;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:.3s;
+}
+
+#borrow-btn:hover{
+    background:#292F17;
+    transform:translateY(-2px);
+}
+#library-btn{
+    margin-left: 30px;
+    margin-bottom: 30px;
+    display:inline-block;
+    padding:12px 25px;
+    background:#7E2625;
+    color:#F1ECD8;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:600;
+    transition:all .3s;
+}
+
+#library-btn:hover{
+    background:#292F17;
+    transform:translateY(-2px);
 }

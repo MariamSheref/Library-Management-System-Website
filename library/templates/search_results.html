@@ -5,8 +5,9 @@
 <link rel="stylesheet" href="{% static 'library/css/categories.css' %}">
 {% endblock %}
 {% block content %}
-
-<section class="category-page">
+<a href="{% url 'home' %}" id="library-btn" class="back-btn">
+    Back to library
+</a><section class="category-page">
     <div class="container">
         {% if query %}
             <h2>Results for "{{ query }}"</h2>

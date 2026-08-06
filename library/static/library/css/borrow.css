@@ -1,3 +1,18 @@
+.back-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #7E2625;
+    color: #F1ECD8;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    margin: 40px 0 30px 30px;
+    transition: all 0.3s;
+}
+.back-btn:hover {
+    background: #292F17;
+    transform: translateY(-2px);
+}
 .checkout-page {
     padding: 20px 0 70px;
     max-width: 1000px;
@@ -226,5 +241,75 @@
     }
     .checkout-page {
         padding: 0 20px 50px;
+    }
+}
+/* ===========================
+        PLAN PICKER
+=========================== */
+
+.plan-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(60, 27, 15, 0.12);
+    background: #FDFBF7;
+    text-decoration: none;
+    color: #3C1B0F;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.plan-card:hover {
+    transform: translateY(-3px);
+    border-color: #868859;
+}
+
+.plan-card.selected {
+    border-color: #7E2625;
+    background: rgba(126, 38, 37, 0.06);
+}
+
+.plan-card-name {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.plan-card-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #7E2625;
+}
+
+.plan-card-price small {
+    font-size: 12px;
+    font-weight: 500;
+    color: #868859;
+}
+
+.plan-card-limit {
+    font-size: 13px;
+    color: #868859;
+}
+
+.plan-card-badge {
+    margin-top: 6px;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7E2625;
+}
+
+@media (max-width: 576px) {
+    .plan-picker {
+        grid-template-columns: 1fr;
     }
 }

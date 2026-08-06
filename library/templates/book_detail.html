@@ -6,9 +6,9 @@
 {% endblock %}
 {% block content %}
 
-<a href="{% url 'home' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Library</a>
-
+<a href="{% url 'home' %}" id="library-btn" class="back-btn"><i class="fas fa-arrow-left"></i> Go to library</a>
 <div class="book-page">
+
     <div class="book-cover">
         <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
     </div>
@@ -28,49 +28,54 @@
         <div class="price-box">
             <h3>Borrow Fee</h3>
             {% if is_first_ever_borrow %}
-                <div><span class="price-amount free">FREE</span> <span class="price-note">— your first book is on us!</span></div>
+            <div><span class="price-amount free">FREE</span> <span class="price-note">— your first book is on us!</span>
+            </div>
             {% elif has_subscription %}
-                <div><span class="price-amount free">FREE</span> <span class="price-note">— included in your subscription</span></div>
+            <div><span class="price-amount free">FREE</span> <span class="price-note">— included in your
+                    subscription</span></div>
             {% else %}
-                <div><span class="price-amount">${{ book.borrow_price }}</span> <span class="price-note">for {{ 14 }} days</span></div>
+            <div><span class="price-amount">${{ book.borrow_price }}</span> <span class="price-note">for {{ 14 }}
+                    days</span></div>
             {% endif %}
         </div>
 
         {% if is_already_with_user %}
-            <!-- Displayed if the user currently holds an unreturned copy -->
-            <div class="already-borrowed-badge" style="background-color: #34495e; color: white; padding: 12px; border-radius: 6px; font-weight: bold; text-align: center;">
-                <i class="fas fa-bookmark"></i> currently with you
-            </div>
+        <!-- Displayed if the user currently holds an unreturned copy -->
+        <div class="already-borrowed-badge"
+            style="background-color: #34495e; color: white; padding: 12px; border-radius: 6px; font-weight: bold; text-align: center;">
+            <i class="fas fa-bookmark"></i> currently with you
+        </div>
         {% elif book.available_copies > 0 %}
-            <a href="{% url 'borrow_book' book.pk %}" class="borrow-btn" style="display:block; text-align:center; text-decoration:none;">
-                <i class="fas fa-book-reader"></i> Borrow This Book
-            </a>
+        <a href="{% url 'borrow_book' book.pk %}" class="borrow-btn"
+            style="display:block; text-align:center; text-decoration:none;">
+            <i class="fas fa-book-reader"></i> Borrow This Book
+        </a>
         {% else %}
-            <button class="borrow-btn" disabled>
-                <i class="fas fa-book-reader"></i> No Copies Available
-            </button>
+        <button class="borrow-btn" disabled>
+            <i class="fas fa-book-reader"></i> No Copies Available
+        </button>
 
-            <div class="waitlist-box">
-                <p class="waitlist-count">
-                    <i class="fas fa-hourglass-half"></i>
-                    {{ waitlist_count }} {% if waitlist_count == 1 %}person{% else %}people{% endif %} on the waiting list
-                </p>
-                {% if is_on_waitlist %}
-                    <form method="POST" action="{% url 'leave_waitlist' book.pk %}">
-                        {% csrf_token %}
-                        <button type="submit" class="ghost-btn">Leave Waiting List</button>
-                    </form>
-                {% else %}
-                    <form method="POST" action="{% url 'join_waitlist' book.pk %}">
-                        {% csrf_token %}
-                        <button type="submit" class="borrow-btn">Join Waiting List</button>
-                    </form>
-                {% endif %}
-            </div>
+        <div class="waitlist-box">
+            <p class="waitlist-count">
+                <i class="fas fa-hourglass-half"></i>
+                {{ waitlist_count }} {% if waitlist_count == 1 %}person{% else %}people{% endif %} on the waiting list
+            </p>
+            {% if is_on_waitlist %}
+            <form method="POST" action="{% url 'leave_waitlist' book.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="ghost-btn">Leave Waiting List</button>
+            </form>
+            {% else %}
+            <form method="POST" action="{% url 'join_waitlist' book.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="borrow-btn">Join Waiting List</button>
+            </form>
+            {% endif %}
+        </div>
         {% endif %}
 
         {% if book.category %}
-            <span class="category">{{ book.category.name }}</span>
+        <span class="category">{{ book.category.name }}</span>
         {% endif %}
     </div>
 </div>

@@ -8,8 +8,9 @@
 {% block content %}
 
 <section class="mybooks-page">
-    <div class="container">
+<div><a href="{% url 'home' %}" id="library-btn" class="back-btn"><i class="fas fa-arrow-left"></i> Go to library</a>
 
+    <div class="container">
         <div class="profile-header">
             <div class="profile-avatar">
                 <i class="fas fa-user"></i>
@@ -96,6 +97,7 @@
             </a>
         </div>
 
+    </div>
     </div>
 </section>
 

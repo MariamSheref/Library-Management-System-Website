@@ -78,8 +78,6 @@ body {
     background: #ffffff;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     border-left: 5px solid transparent;
-
-    /* أنيميشن الدخول: ينزلق البوكس من اليمين إلى اليسار عند الظهور */
     animation: slideInLeft 0.4s ease-out forwards;
 }
 
@@ -135,26 +133,22 @@ body {
     background-color: #fffbf2;
 }
 
-/* أنيميشن ظهور البوكس وانزلاقه من اليمين*/
 @keyframes slideInLeft {
     0% {
         transform: translateX(120%);
         opacity: 0;
     }
-
     100% {
         transform: translateX(0);
         opacity: 1;
     }
 }
 
-/* أنيميشن الاختفاء التدريجي والمائل لأسفل قليلاً */
 @keyframes fadeOutBlur {
     0% {
         opacity: 1;
         transform: translateY(0);
     }
-
     100% {
         opacity: 0;
         transform: translateY(-20px);
@@ -377,8 +371,7 @@ body {
 }
 
 .about {
-    padding: 110px 0;
-    /* ← غيّري الرقمين دول لو عايزة الـ section أطول/أقصر */
+    padding: 110px 0;              /* ← غيّري الرقمين دول لو عايزة الـ section أطول/أقصر */
     background: #292F17;
 }
 
@@ -400,8 +393,7 @@ body {
 
 .about-image img {
     width: 100%;
-    height: 460px;
-    /* ← وده اللي بيتحكم في ارتفاع صورة الـ about */
+    height: 460px;               /* ← وده اللي بيتحكم في ارتفاع صورة الـ about */
     object-fit: cover;
     display: block;
 }
@@ -409,7 +401,6 @@ body {
 .about-text h2 {
     font-size: 42px;
     color: #F1ECD8;
-    /* لون فاتح عشان يبان فوق الباكجروند الغامق */
     margin-bottom: 20px;
 }
 
@@ -420,13 +411,11 @@ body {
     opacity: 0.9;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .about-container {
         grid-template-columns: 1fr;
         gap: 30px;
     }
-
     .about-image img {
         height: 300px;
     }
@@ -452,6 +441,7 @@ body {
     color: #868859;
     margin-bottom: 50px;
 }
+
 /* Books Row (horizontal scroll) */
 .books-scroller {
     position: relative;
@@ -464,27 +454,12 @@ body {
     scroll-snap-type: x proximity;
     scroll-behavior: smooth;
     padding: 6px 6px 20px;
-    /* hide scrollbar but keep it scrollable */
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
 
 .books-grid::-webkit-scrollbar {
     display: none;
-}
-
-.book {
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
-    transition: transform 0.3s;
-    flex: 0 0 190px;
-    scroll-snap-align: start;
-}
-
-.book:hover {
-    transform: translateY(-10px);
 }
 
 .scroll-arrow {
@@ -551,92 +526,11 @@ body {
     color: #F1ECD8;
 }
 
-@media (max-width: 768px) {
-    .scroll-arrow {
-        display: none;
-    }
-
-    .book {
-        flex: 0 0 150px;
-    }
-}
-
-/* Book Links */
-
-
-.book {
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(41, 47, 23, 0.1);
-    transition: transform 0.3s;
-    flex: 0 0 190px;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    height: 400px;
-}
-
-.book:hover {
-    transform: translateY(-10px);
-}
-
-.book-link {
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-}
-
-.book-link img {
-    width: 100%;
-    height: 220px;
-    object-fit: contain;
-    padding-top: 12px;
-    display: block;
-    flex-shrink: 0;
-}
-
-.book-link h3 {
-    padding: 12px 15px 4px;
-    font-size: 16px;
-    text-align: center;
-    color: #3C1B0F;
-
-    /* Clamp to 2 lines so title length can never change card height */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 44px;
-}
-
-.book-link p {
-    padding: 0 15px 8px;
-    font-size: 13px;
-    color: #868859;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.book-footer {
-    /* Pushes price + Borrow button to the bottom of the card,
-       flush no matter how much space the link content above used */
-    margin-top: auto;
-    padding: 0 15px 15px;
-    flex-shrink: 0;
-}
 /* ===========================
-        BOOK CARD (fixed footer)
-        Replaces the old ".book a" / ".book a img" / ".book a h3" /
-        ".book a p" / ".price-tag" / "#borrow-btn" rules — every
-        card now has a consistent height and the price/Borrow
-        button always sit in the same place regardless of how
-        long the title or author name is.
+   BOOK CARD (single, clean definition — fixed footer)
+   The card has a fixed height; the price + Borrow button (or the
+   "with another reader" status) always sit flush at the bottom,
+   regardless of how long the title or author name is.
 =========================== */
 
 .book {
@@ -679,7 +573,6 @@ body {
     font-size: 16px;
     text-align: center;
     color: #3C1B0F;
-
     /* Clamp to 2 lines so title length can never change card height */
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -699,7 +592,7 @@ body {
 }
 
 .book-footer {
-    /* Pushes price + Borrow button to the bottom of the card,
+    /* Pushes price + Borrow/status to the bottom of the card,
        flush no matter how much space the link content above used */
     margin-top: auto;
     padding: 0 15px 15px;
@@ -715,6 +608,7 @@ body {
     text-align: center;
 }
 
+.card-borrow-btn,
 #borrow-btn {
     display: block;
     width: 100%;
@@ -729,80 +623,50 @@ body {
     transition: 0.3s;
 }
 
+.card-borrow-btn:hover,
 #borrow-btn:hover {
     background: #292F17;
     transform: translateY(-2px);
 }
 
-.waitlist-tag {
+.card-status-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 12px;
+    background: rgba(60, 27, 15, 0.08);
+    border-radius: 8px;
+    /* same footprint as .card-borrow-btn so the two never look mismatched */
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.card-status-line {
     display: block;
-    margin-top: 8px;
-    padding: 5px 10px;
-    background: rgba(126, 38, 37, 0.1);
-    color: #7E2625;
-    border-radius: 6px;
     font-size: 11px;
     font-weight: 600;
     text-align: center;
+    color: #3C1B0F;
+    line-height: 1.3;
+}
+
+.card-status-line.waiting {
+    color: #7E2625;
 }
 
 @media (max-width: 768px) {
+    .scroll-arrow {
+        display: none;
+    }
     .book {
         flex: 0 0 150px;
         height: 360px;
     }
-
     .book-link img {
         height: 180px;
     }
 }
-.price-tag {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #7E2625;
-    text-align: center;
-}
-
-
-
-.waitlist-tag {
-    display: block;
-    margin-top: 8px;
-    padding: 5px 10px;
-    background: rgba(126, 38, 37, 0.1);
-    color: #7E2625;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: center;
-}
-
-@media (max-width: 768px) {
-    .book {
-        flex: 0 0 150px;
-        height: 360px;
-    }
-
-    .book-link img {
-        height: 180px;
-    }
-}
-
-.waitlist-tag {
-    display: block;
-    margin: 0 15px 15px;
-    padding: 5px 10px;
-    background: rgba(126, 38, 37, 0.1);
-    color: #7E2625;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: center;
-}
-
-
 
 /* Footer */
 .footer {
@@ -843,12 +707,9 @@ body {
 
 /* Responsive */
 @keyframes bounce {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0);
     }
-
     50% {
         transform: translateY(10px);
     }
@@ -858,17 +719,14 @@ body {
     .nav-container {
         flex-wrap: wrap;
     }
-
     .search-box {
         order: 3;
         max-width: 100%;
         width: 100%;
     }
-
     .hero-container {
         grid-template-columns: 1fr;
     }
-
     .hero-text h1 {
         font-size: 40px;
     }
@@ -879,8 +737,9 @@ body {
         padding: 40px 30px;
     }
 }
+
 /* ===========================
-        HAMBURGER MENU ICON
+   HAMBURGER MENU ICON
 =========================== */
 
 .menu-icon {
@@ -903,7 +762,7 @@ body {
 }
 
 /* ===========================
-        SIDEBAR
+   SIDEBAR
 =========================== */
 
 .sidebar {
@@ -954,7 +813,7 @@ body {
 }
 
 /* ===========================
-        OVERLAY
+   OVERLAY
 =========================== */
 
 .overlay {
@@ -971,6 +830,7 @@ body {
     opacity: 1;
     visibility: visible;
 }
+
 .logo {
     flex-shrink: 0;
 }
@@ -984,98 +844,65 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
- 
-/* ===========================
-        HAMBURGER MENU ICON
-=========================== */
- 
-.menu-icon {
-    width: 45px;
-    height: 45px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #7E2625;
-    color: #F1ECD8;
-    cursor: pointer;
-    font-size: 18px;
-    transition: background 0.3s;
-    flex-shrink: 0;
-}
- 
-.menu-icon:hover {
-    background: #292F17;
-}
 
-#library-btn{
+#library-btn {
     margin-left: 30px;
     margin-bottom: 30px;
-    display:inline-block;
-    padding:12px 25px;
-    background:#7E2625;
-    color:#F1ECD8;
-    text-decoration:none;
-    border-radius:6px;
-    font-weight:600;
-    transition:all .3s;
+    display: inline-block;
+    padding: 12px 25px;
+    background: #7E2625;
+    color: #F1ECD8;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all .3s;
 }
 
-#library-btn:hover{
-    background:#292F17;
-    transform:translateY(-2px);
+#library-btn:hover {
+    background: #292F17;
+    transform: translateY(-2px);
 }
+
 /* ===========================
-        SMALL-SCREEN FIXES
+   SMALL-SCREEN FIXES
 =========================== */
 
 @media (max-width: 576px) {
     .logo a {
         font-size: 24px;
     }
-
     .logout-btn {
         padding: 8px 16px;
         font-size: 14px;
     }
-
     .hero-image {
         min-height: 260px;
     }
-
     .hero-text h1 {
         font-size: 32px;
     }
-
     .hero-text p {
         font-size: 14px;
     }
-
     .about {
         padding: 60px 0;
     }
-
     .about-text h2 {
         font-size: 30px;
     }
-
     .about-text p {
         font-size: 14px;
     }
-
     .books-section {
         padding: 50px 0;
     }
-
     .books-section h2 {
         font-size: 28px;
     }
-
     .books-section > .container > p {
         margin-bottom: 30px;
         font-size: 14px;
     }
-
     .footer h3 {
         font-size: 26px;
     }

@@ -6,14 +6,21 @@
     </a>
     <div class="book-footer">
         <span class="price-tag">${{ book.borrow_price }}</span>
-        <a href="{% url 'book_detail' book.pk %}" id="borrow-btn" class="back-btn">
-            Borrow
-        </a>
-        {% if book.available_copies == 0 %}
-            <span class="waitlist-tag">
-                <i class="fas fa-hourglass-half"></i>
-                {{ book.waitlist_entries.count }} waiting
-            </span>
+
+        {% if book.available_copies > 0 %}
+            <a href="{% url 'book_detail' book.pk %}" class="card-borrow-btn">
+                Borrow
+            </a>
+        {% else %}
+            <div class="card-status-box">
+                <span class="card-status-line">
+                    <i class="fas fa-user-lock"></i> All copies borrowed
+                </span>
+                <span class="card-status-line waiting">
+                    <i class="fas fa-hourglass-half"></i>
+                    {{ book.waitlist_entries.count }} waiting
+                </span>
+            </div>
         {% endif %}
     </div>
 </div>
